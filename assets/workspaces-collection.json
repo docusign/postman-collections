@@ -15,7 +15,7 @@
                     "id": "3d553c93-c44e-4445-81ff-9b2fa95922f9",
                     "name": "01 - JWT / Service Integration",
                     "description": {
-                        "content": "This request demonstrates authentication using JSON Web Tokens (JWT) Grant for accessing APIs without user interaction.\n\n1. Before making the first call, an administrator or the target user must grant consent to your **Integration Key** (Client ID) to allow specific scopes.To see the full list of all supported scopes, see [Authentication scopes](https://developers.docusign.com/platform/auth/reference/scopes/).\n    \n2. Your server constructs and digitally signs a **JWT** using your **private key** and the user's ID.\n    \n3. The signed JWT is exchanged with the authorization server for a short-lived access token. This access token is then used in subsequent API calls.\n    \n\nThis workflow is ideal for background processes, scheduled tasks, and integrations that require impersonating a user without constant user interaction.\n\n**Variables**\n\nFor context around what JWT Grant authentication is, when you should use it, and its advantages and disadvantages, see [JSON Web Token (JWT) Grant](https://developers.docusign.com/platform/auth/jwt/).\n\n| Variable | Required | Notes | Default |\n| --- | --- | --- | --- |\n| ``{{​integrationKey}}`` | ✅ | An integration key identifies your integration and links to its configuration values. [Create an integration key](https://developers.docusign.com/platform/configure-app/#how-to-get-an-integration-key). Falls back to ``{{​IKey}}``. | — |\n| ``{{​userId}}`` | ✅ | Find your [User ID](https://developers.docusign.com/platform/configure-app/#user-id) in the Apps and Keys page. | — |\n| ``{{​privateKey}}`` | ✅ | The **PEM formatted Private Key** used for RS256 signing the JWT. | — |\n| ``{{​authServer}}`` | ✅ | Authentication base URL (use https://account.docusign.com for Production). | `https://account-d.docusign.com` |\n| ``{{​scope}}`` | Optional | Permissions requested (e.g., signature, impersonation for JWT).To see the full list of all supported scopes, see [Authentication scopes](https://developers.docusign.com/platform/auth/reference/scopes/). | ``dtr.rooms.read dtr.rooms.write dtr.documents.write`` |\n| ``{{​USE_CUSTOM_ASSERTION}}`` | Optional | `true` to use your own ``{{​jwt_assertion}}`` | `false` |",
+                        "content": "This request demonstrates authentication using JSON Web Tokens (JWT) Grant for accessing APIs without user interaction.\n\n1. Before making the first call, an administrator or the target user must grant consent to your **Integration Key** (Client ID) to allow specific scopes.To see the full list of all supported scopes, see [Authentication scopes](https://developers.docusign.com/platform/auth/reference/scopes/).\n    \n2. Your server constructs and digitally signs a **JWT** using your **private key** and the user's ID.\n    \n3. The signed JWT is exchanged with the authorization server for a short-lived access token. This access token is then used in subsequent API calls.\n    \n\nThis workflow is ideal for background processes, scheduled tasks, and integrations that require impersonating a user without constant user interaction.\n\n**Variables**\n\nFor context around what JWT Grant authentication is, when you should use it, and its advantages and disadvantages, see [JSON Web Token (JWT) Grant](https://developers.docusign.com/platform/auth/jwt/).\n\n| Variable | Required | Notes | Default |\n| --- | --- | --- | --- |\n| ``{{​integrationKey}}`` | ✅ | An integration key identifies your integration and links to its configuration values. [Create an integration key](https://developers.docusign.com/platform/configure-app/#how-to-get-an-integration-key). Falls back to ``{{​IKey}}``. | — |\n| ``{{​userId}}`` | ✅ | Find your [User ID](https://developers.docusign.com/platform/configure-app/#user-id) in the Apps and Keys page. | — |\n| ``{{​privateKey}}`` | ✅ | The **PEM formatted Private Key** used for RS256 signing the JWT. | — |\n| ``{{​authServer}}`` | ✅ | Authentication base URL (use https://account.docusign.com for Production). | `https://account-d.docusign.com` |\n| ``{{​scope}}`` | Optional | Permissions requested (e.g., signature, impersonation for JWT).To see the full list of all supported scopes, see [Authentication scopes](https://developers.docusign.com/platform/auth/reference/scopes/). | ``dtr.rooms.read dtr.rooms.write dtr.documents.write signature`` |\n| ``{{​USE_CUSTOM_ASSERTION}}`` | Optional | `true` to use your own ``{{​jwt_assertion}}`` | `false` |",
                         "type": "text/plain"
                     },
                     "item": [
@@ -196,7 +196,7 @@
                     "id": "d32c8e77-14b9-4627-8ef4-aea908eb920d",
                     "name": " 02 - Authorization Code Grant (Confidential Client)",
                     "description": {
-                        "content": "This folder implements the **Authorization Code Grant** flow. This process requires the user to be present initially to grant authorization through a browser-based login and consent screen.\n\nUpon successful consent, the system receives an authorization code which is exchanged for both a short-lived access token and a long-lived refresh token.\n\nThe key benefit of this approach is the ability to use the refresh token to continually request new access tokens in the background, thereby maintaining long-lived user sessions and enabling your server to execute automated tasks without repeated user interaction.\n\n**Variables**\n\nAuthorization Code Grant is a type of OAuth 2.0 flow used to obtain an access token. [Confidential Authorization Code Grant](https://developers.docusign.com/platform/auth/authcode/#confidential-authorization-code-grant), which should be used by apps that can secure a secret key.\n\n| Variable | Required | Notes | Default |\n| --- | --- | --- | --- |\n| ``{{​integrationKey}}`` | ✅ | An integration key identifies your integration and links to its configuration values. [Create an integration key](https://developers.docusign.com/platform/configure-app/#how-to-get-an-integration-key). Falls back to ``{{​IKey}}``. |  |\n| ``{{​clientSecret}}`` | ✅ | The secret key identifies your integration app through a unique key. [Create a Secret Key](https://developers.docusign.com/platform/configure-app/#secret-key). Falls back to ``{{​ISec}}``. |  |\n| ``{{​​redirectUri}}`` | ✅ | The URI is registered on your Docusign Integration Key (API Key). You can choose your application’s redirect uri. |  |\n| ``{{​authServer}}`` | ✅ | Authentication base URL (use [https://account.docusign.com](https://account.docusign.com) for Production). | `https://account-d.docusign.com` |\n| ``{{​​scope}}`` | Optional | Permissions requested (e.g., signature, impersonation for JWT).To see the full list of all supported scopes, see [Authentication scopes](https://developers.docusign.com/platform/auth/reference/scopes/). | ``dtr.rooms.read dtr.rooms.write dtr.documents.write`` |\n| ``{{​authCodeNoPkce}}`` | ✅ (Only on exchange) | Paste the `?code` here (env or collection var) |  |",
+                        "content": "This folder implements the **Authorization Code Grant** flow. This process requires the user to be present initially to grant authorization through a browser-based login and consent screen.\n\nUpon successful consent, the system receives an authorization code which is exchanged for both a short-lived access token and a long-lived refresh token.\n\nThe key benefit of this approach is the ability to use the refresh token to continually request new access tokens in the background, thereby maintaining long-lived user sessions and enabling your server to execute automated tasks without repeated user interaction.\n\n**Variables**\n\nAuthorization Code Grant is a type of OAuth 2.0 flow used to obtain an access token. [Confidential Authorization Code Grant](https://developers.docusign.com/platform/auth/authcode/#confidential-authorization-code-grant), which should be used by apps that can secure a secret key.\n\n| Variable | Required | Notes | Default |\n| --- | --- | --- | --- |\n| ``{{​integrationKey}}`` | ✅ | An integration key identifies your integration and links to its configuration values. [Create an integration key](https://developers.docusign.com/platform/configure-app/#how-to-get-an-integration-key). Falls back to ``{{​IKey}}``. |  |\n| ``{{​clientSecret}}`` | ✅ | The secret key identifies your integration app through a unique key. [Create a Secret Key](https://developers.docusign.com/platform/configure-app/#secret-key). Falls back to ``{{​ISec}}``. |  |\n| ``{{​​redirectUri}}`` | ✅ | The URI is registered on your Docusign Integration Key (API Key). You can choose your application’s redirect uri. |  |\n| ``{{​authServer}}`` | ✅ | Authentication base URL (use [https://account.docusign.com](https://account.docusign.com) for Production). | `https://account-d.docusign.com` |\n| ``{{​​scope}}`` | Optional | Permissions requested (e.g., signature, impersonation for JWT).To see the full list of all supported scopes, see [Authentication scopes](https://developers.docusign.com/platform/auth/reference/scopes/). | ``dtr.rooms.read dtr.rooms.write dtr.documents.write signature`` |\n| ``{{​authCodeNoPkce}}`` | ✅ (Only on exchange) | Paste the `?code` here (env or collection var) |  |",
                         "type": "text/plain"
                     },
                     "item": [
@@ -361,7 +361,7 @@
                     "id": "3b0e56d6-f42e-4504-b6e5-f55e42a5296c",
                     "name": "03 - Authorization Code Grant with PKCE (Public Client)",
                     "description": {
-                        "content": "This folder implements the **Public Authorization Code Grant (with PKCE)** flow, which is the required OAuth 2.0 standard for public applications like Single Page Applications (SPAs) and mobile apps.\n\nThis process requires the user to be present initially to grant authorization through a browser-based login and consent screen.\n\nUpon successful consent, the system receives an authorization code which is exchanged for both a short-lived access token and a long-lived refresh token.\n\nThe key benefit of this approach is the ability to use the refresh token to continually request new access tokens in the background, thereby maintaining long-lived user sessions and enabling your server to execute automated tasks without repeated user interaction.\n\n**Variables**\n\nPublic Authorization Code Grant (with PKCE) is a type of OAuth 2.0 flow used to obtain an access token. [Public Authorization Code Grant](https://developers.docusign.com/platform/auth/authcode/#public-authorization-code-grant), which does not require that your app secure a secret key.\n\n| Variable | Required | Notes | Default |\n| --- | --- | --- | --- |\n| ``{{​publicIntegrationKey}}`` | ✅ | An integration key identifies your integration and links to its configuration values. [Create an integration key](https://developers.docusign.com/platform/configure-app/#how-to-get-an-integration-key). If absent, it falls back to ``{{​integrationKey}}``. |  |\n| ``{{​integrationKey}}`` | Fallback | An integration key identifies your integration and links to its configuration values. Falls back to ``{{​IKey}}``. [Create an integration key](https://developers.docusign.com/platform/configure-app/#how-to-get-an-integration-key). |  |\n| ``{{​redirectUri}}`` | ✅ | The URI is registered on your Docusign Integration Key (API Key). You can choose your application’s redirect uri. |  |\n| ``{{​authServer}}`` | ✅ | Authentication base URL (use [https://account.docusign.com](https://account.docusign.com) for Production). | `https://account-d.docusign.com` |\n| ``{{​origin}}`` | ✅ (Only on exchange) | The Origin URL registered in your Docusign App CORS configuration. Must match an allowed origin in Apps and Keys. See [Set the CORS configuration of your app.](https://developers.docusign.com/platform/configure-app/#cors-configuration) |  |\n| ``{{​scope}}`` | Optional | Permissions requested (e.g., signature, impersonation for JWT).To see the full list of all supported scopes, see [Authentication scopes](https://developers.docusign.com/platform/auth/reference/scopes/). | ``dtr.rooms.read dtr.rooms.write dtr.documents.write`` |",
+                        "content": "This folder implements the **Public Authorization Code Grant (with PKCE)** flow, which is the required OAuth 2.0 standard for public applications like Single Page Applications (SPAs) and mobile apps.\n\nThis process requires the user to be present initially to grant authorization through a browser-based login and consent screen.\n\nUpon successful consent, the system receives an authorization code which is exchanged for both a short-lived access token and a long-lived refresh token.\n\nThe key benefit of this approach is the ability to use the refresh token to continually request new access tokens in the background, thereby maintaining long-lived user sessions and enabling your server to execute automated tasks without repeated user interaction.\n\n**Variables**\n\nPublic Authorization Code Grant (with PKCE) is a type of OAuth 2.0 flow used to obtain an access token. [Public Authorization Code Grant](https://developers.docusign.com/platform/auth/authcode/#public-authorization-code-grant), which does not require that your app secure a secret key.\n\n| Variable | Required | Notes | Default |\n| --- | --- | --- | --- |\n| ``{{​publicIntegrationKey}}`` | ✅ | An integration key identifies your integration and links to its configuration values. [Create an integration key](https://developers.docusign.com/platform/configure-app/#how-to-get-an-integration-key). If absent, it falls back to ``{{​integrationKey}}``. |  |\n| ``{{​integrationKey}}`` | Fallback | An integration key identifies your integration and links to its configuration values. Falls back to ``{{​IKey}}``. [Create an integration key](https://developers.docusign.com/platform/configure-app/#how-to-get-an-integration-key). |  |\n| ``{{​redirectUri}}`` | ✅ | The URI is registered on your Docusign Integration Key (API Key). You can choose your application’s redirect uri. |  |\n| ``{{​authServer}}`` | ✅ | Authentication base URL (use [https://account.docusign.com](https://account.docusign.com) for Production). | `https://account-d.docusign.com` |\n| ``{{​origin}}`` | ✅ (Only on exchange) | The Origin URL registered in your Docusign App CORS configuration. Must match an allowed origin in Apps and Keys. See [Set the CORS configuration of your app.](https://developers.docusign.com/platform/configure-app/#cors-configuration) |  |\n| ``{{​scope}}`` | Optional | Permissions requested (e.g., signature, impersonation for JWT).To see the full list of all supported scopes, see [Authentication scopes](https://developers.docusign.com/platform/auth/reference/scopes/). | ``dtr.rooms.read dtr.rooms.write dtr.documents.write signature`` |",
                         "type": "text/plain"
                     },
                     "item": [
@@ -727,9 +727,9 @@
                             "    return isPlaceholder(v) ? v : encodeURIComponent(v);",
                             "  }",
                             "",
-                            "  /** getScope(pm): returns scope string (defaults to 'dtr.rooms.read dtr.rooms.write dtr.documents.write') */",
+                            "  /** getScope(pm): returns scope string (defaults to 'dtr.rooms.read dtr.rooms.write dtr.documents.write signature') */",
                             "  function getScope(pm_){",
-                            "    return getVar(pm_, 'scope', 'dtr.rooms.read dtr.rooms.write dtr.documents.write');",
+                            "    return getVar(pm_, 'scope', 'dtr.rooms.read dtr.rooms.write dtr.documents.write signature');",
                             "  }",
                             "",
                             "  /** deriveBaseHost(url): strips scheme or uses URL.host */",
@@ -821,7 +821,7 @@
                             "    const aud = deriveBaseHost(authServer);",
                             "    const now = Math.floor(Date.now()/1000);",
                             "    const head = { typ: 'JWT', alg: 'RS256' };",
-                            "    const body = { iss: integrationKey, sub: userId, aud, iat: now, exp: now + expSeconds, scope: scope || 'dtr.rooms.read dtr.rooms.write dtr.documents.write' };",
+                            "    const body = { iss: integrationKey, sub: userId, aud, iat: now, exp: now + expSeconds, scope: scope || 'dtr.rooms.read dtr.rooms.write dtr.documents.write signature' };",
                             "    const keyObj = KEYUTIL.getKey(privateKeyPem);",
                             "    return KJUR.jws.JWS.sign('RS256', JSON.stringify(head), JSON.stringify(body), keyObj);",
                             "  }",
@@ -892,7 +892,7 @@
                     "request": {
                         "name": "Creates a new upload request within a workspace",
                         "description": {
-                            "content": "This operation creates a new upload request within a workspace. The upload request includes name, description, due date, and user assignments. Upload requests can be created as drafts or sent immediately based on the status field.",
+                            "content": "This operation creates a new upload request within a workspace. The upload request includes name, description, due date, and user assignments. New upload requests only support `draft` and `in_progress` statuses. Exactly one assignee is required, and each assignee must include first name, last name, and email. When status is `in_progress`, the request is sent immediately after creation.\n\n[Required authentication scopes](/docs/workspaces-api/auth/): `dtr.rooms.write`",
                             "type": "text/plain"
                         },
                         "url": {
@@ -929,12 +929,16 @@
                         },
                         "header": [
                             {
-                                "description": {},
+                                "description": {
+                                    "type": "text/plain"
+                                },
                                 "key": "Content-Type",
                                 "value": "application/json"
                             },
                             {
-                                "description": {},
+                                "description": {
+                                    "type": "text/plain"
+                                },
                                 "key": "Accept",
                                 "value": "application/json"
                             }
@@ -942,7 +946,7 @@
                         "method": "POST",
                         "body": {
                             "mode": "raw",
-                            "raw": "{\n  \"assignments\": [\n    {\n      \"upload_request_responsibility_type_id\": \"watcher\",\n      \"assignee_user_id\": \"<uuid>\",\n      \"first_name\": \"<string>\",\n      \"last_name\": \"<string>\",\n      \"email\": \"<string>\"\n    },\n    {\n      \"upload_request_responsibility_type_id\": \"assignee\",\n      \"assignee_user_id\": \"<uuid>\",\n      \"first_name\": \"<string>\",\n      \"last_name\": \"<string>\",\n      \"email\": \"<string>\"\n    }\n  ],\n  \"description\": \"<string>\",\n  \"due_date\": \"<dateTime>\",\n  \"name\": \"<string>\",\n  \"status\": \"draft\"\n}",
+                            "raw": "{\n  \"assignments\": [\n    {\n      \"email\": \"<string>\",\n      \"first_name\": \"<string>\",\n      \"last_name\": \"<string>\"\n    },\n    {\n      \"email\": \"<string>\",\n      \"first_name\": \"<string>\",\n      \"last_name\": \"<string>\"\n    }\n  ],\n  \"description\": \"<string>\",\n  \"name\": \"<string>\",\n  \"due_date\": \"<dateTime>\",\n  \"status\": \"draft\"\n}",
                             "options": {
                                 "raw": {
                                     "headerFamily": "json",
@@ -953,9 +957,6 @@
                     },
                     "response": [
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "455f783e-41bc-4b96-a261-f57482d286d0",
                             "name": "Upload request successfully created",
                             "originalRequest": {
@@ -1016,9 +1017,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "e0b4b2b1-f02f-42dd-92d7-24de49922418",
                             "name": "Bad request. See ErrorCode and Message for details",
                             "originalRequest": {
@@ -1079,9 +1077,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "c0f799c3-98d0-4596-8c0b-d16f2e952d33",
                             "name": "Not authorized to make this request",
                             "originalRequest": {
@@ -1142,9 +1137,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "39c72a0b-9ed9-4872-820c-0dc1f53f0e61",
                             "name": "Internal Server Error",
                             "originalRequest": {
@@ -1216,7 +1208,7 @@
                     "request": {
                         "name": "Gets upload requests within a workspace",
                         "description": {
-                            "content": "This operation retrieves a list of upload requests within a workspace. Each upload request includes details such as ID, name, description, status, owner information, associated documents, assignments, and various dates.",
+                            "content": "This operation retrieves a list of upload requests within a workspace. Each upload request includes details such as ID, name, description, status, owner information, associated documents, assignments, and various dates.\n\n[Required authentication scopes](/docs/workspaces-api/auth/): `dtr.rooms.read`",
                             "type": "text/plain"
                         },
                         "url": {
@@ -1253,7 +1245,9 @@
                         },
                         "header": [
                             {
-                                "description": {},
+                                "description": {
+                                    "type": "text/plain"
+                                },
                                 "key": "Accept",
                                 "value": "application/json"
                             }
@@ -1263,9 +1257,6 @@
                     },
                     "response": [
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "ac358428-1936-4f50-a893-302983029b93",
                             "name": "Upload requests successfully retrieved",
                             "originalRequest": {
@@ -1313,9 +1304,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "18750edf-abfc-469b-b730-1de04e7cf278",
                             "name": "Bad request. See ErrorCode and Message for details",
                             "originalRequest": {
@@ -1363,9 +1351,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "3d620cc3-a20c-469d-8adc-a18b960c82be",
                             "name": "Not authorized to make this request",
                             "originalRequest": {
@@ -1413,9 +1398,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "eb411dcc-7969-4c9f-91bf-b69b9bf22cc6",
                             "name": "Internal Server Error",
                             "originalRequest": {
@@ -1474,7 +1456,7 @@
                     "request": {
                         "name": "Gets details for a specific upload request",
                         "description": {
-                            "content": "This operation retrieves details about a specific upload request within a workspace. The response includes comprehensive information about the upload request including status, assigned users, associated documents, owner details, and various dates.",
+                            "content": "This operation retrieves details about a specific upload request within a workspace. The response includes comprehensive information about the upload request including status, assigned users, associated documents, owner details, and various dates.\n\n[Required authentication scopes](/docs/workspaces-api/auth/): `dtr.rooms.read`",
                             "type": "text/plain"
                         },
                         "url": {
@@ -1520,7 +1502,9 @@
                         },
                         "header": [
                             {
-                                "description": {},
+                                "description": {
+                                    "type": "text/plain"
+                                },
                                 "key": "Accept",
                                 "value": "application/json"
                             }
@@ -1530,9 +1514,6 @@
                     },
                     "response": [
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "4a819bf3-833d-437e-835e-00f37d9b0a7f",
                             "name": "Upload request details successfully retrieved",
                             "originalRequest": {
@@ -1581,9 +1562,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "a2c08dfa-d345-4fbd-bcd8-c5600d92a654",
                             "name": "Bad request. See ErrorCode and Message for details",
                             "originalRequest": {
@@ -1632,9 +1610,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "f412f16a-1860-4904-8ffb-f75c438708cb",
                             "name": "Not authorized to make this request",
                             "originalRequest": {
@@ -1683,9 +1658,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "84f5abfd-0738-476f-a1c0-ca4351665910",
                             "name": "Internal Server Error",
                             "originalRequest": {
@@ -1745,7 +1717,7 @@
                     "request": {
                         "name": "Updates a specific upload request",
                         "description": {
-                            "content": "This operation updates a specific upload request within a workspace. Only draft upload requests can be edited. The editable fields are name, description, due date, and status. Status changes are restricted - only transitions from draft to in_progress are allowed. Attempting to update a non-draft upload request will result in an INVALID_STATUS error. Attempting an invalid status change will result in an INVALID_STATUS_CHANGE error.",
+                            "content": "This operation updates a specific upload request within a workspace. Only draft upload requests can be edited. The editable fields are name, description, due date, and status. Status changes are restricted - only transitions from draft to in_progress are allowed. Attempting to update a non-draft upload request will result in an INVALID_STATUS error. Attempting an invalid status change will result in an INVALID_STATUS_CHANGE error.\n\n[Required authentication scopes](/docs/workspaces-api/auth/): `dtr.rooms.write`",
                             "type": "text/plain"
                         },
                         "url": {
@@ -1791,12 +1763,16 @@
                         },
                         "header": [
                             {
-                                "description": {},
+                                "description": {
+                                    "type": "text/plain"
+                                },
                                 "key": "Content-Type",
                                 "value": "application/json"
                             },
                             {
-                                "description": {},
+                                "description": {
+                                    "type": "text/plain"
+                                },
                                 "key": "Accept",
                                 "value": "application/json"
                             }
@@ -1804,7 +1780,7 @@
                         "method": "PUT",
                         "body": {
                             "mode": "raw",
-                            "raw": "{\n  \"description\": \"<string>\",\n  \"due_date\": \"<string>\",\n  \"name\": \"<string>\",\n  \"status\": \"in_progress\",\n  \"upload_request_id\": \"<uuid>\",\n  \"workspace_id\": \"<uuid>\",\n  \"upload_request_owner\": {\n    \"user_id\": \"<uuid>\"\n  },\n  \"documents\": [\n    {\n      \"document_name\": \"<string>\",\n      \"document_id\": \"<uuid>\"\n    },\n    {\n      \"document_name\": \"<string>\",\n      \"document_id\": \"<uuid>\"\n    }\n  ],\n  \"assignments\": [\n    {\n      \"assignee_user_id\": \"<uuid>\",\n      \"upload_request_responsibility_type_id\": \"assignee\"\n    },\n    {\n      \"assignee_user_id\": \"<uuid>\",\n      \"upload_request_responsibility_type_id\": \"watcher\"\n    }\n  ],\n  \"created_date\": \"<string>\",\n  \"updated_date\": \"<string>\",\n  \"sent_date\": \"<string>\",\n  \"completed_date\": \"<string>\",\n  \"can_view\": \"<boolean>\",\n  \"can_edit\": \"<boolean>\",\n  \"can_delete\": \"<boolean>\"\n}",
+                            "raw": "{\n  \"description\": \"<string>\",\n  \"name\": \"<string>\",\n  \"status\": \"in_progress\",\n  \"assignments\": [\n    {\n      \"email\": \"<string>\",\n      \"first_name\": \"<string>\",\n      \"last_name\": \"<string>\"\n    },\n    {\n      \"email\": \"<string>\",\n      \"first_name\": \"<string>\",\n      \"last_name\": \"<string>\"\n    }\n  ],\n  \"due_date\": \"<dateTime>\"\n}",
                             "options": {
                                 "raw": {
                                     "headerFamily": "json",
@@ -1815,9 +1791,6 @@
                     },
                     "response": [
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "135b21a6-eb78-4390-b43a-a2e9914268f6",
                             "name": "Upload request successfully updated",
                             "originalRequest": {
@@ -1879,9 +1852,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "40dcc9bd-aa3d-4994-95a8-b2bfb967661c",
                             "name": "Bad request. See ErrorCode and Message for details",
                             "originalRequest": {
@@ -1943,9 +1913,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "b8c49949-6261-4638-a826-82437aad991a",
                             "name": "Not authorized to make this request",
                             "originalRequest": {
@@ -2007,9 +1974,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "c8cbcab5-bd21-4db1-b62a-1c562091abdd",
                             "name": "Internal Server Error",
                             "originalRequest": {
@@ -2082,7 +2046,7 @@
                     "request": {
                         "name": "Deletes a specific upload request",
                         "description": {
-                            "content": "This operation deletes a specific upload request within a workspace. Upload requests cannot be deleted if they are complete or have associated documents.",
+                            "content": "**Note:** This endpoint is in beta.\n\nThis operation deletes a specific upload request within a workspace. Upload requests cannot be deleted if they are complete or have associated documents.\n\n[Required authentication scopes](/docs/workspaces-api/auth/): `dtr.rooms.write`",
                             "type": "text/plain"
                         },
                         "url": {
@@ -2128,7 +2092,9 @@
                         },
                         "header": [
                             {
-                                "description": {},
+                                "description": {
+                                    "type": "text/plain"
+                                },
                                 "key": "Accept",
                                 "value": "application/json"
                             }
@@ -2138,9 +2104,6 @@
                     },
                     "response": [
                         {
-                            "_": {
-                                "postman_previewlanguage": "text"
-                            },
                             "id": "10644a4f-e5f1-4a2b-b18e-ea62f54404c7",
                             "name": "Upload request successfully deleted",
                             "originalRequest": {
@@ -2179,9 +2142,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "ded81186-4c5b-479f-964f-e983e6a16975",
                             "name": "Bad request. See ErrorCode and Message for details",
                             "originalRequest": {
@@ -2230,9 +2190,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "70b6b9eb-b60c-445f-9432-07ddbaa7c8e3",
                             "name": "Not authorized to make this request",
                             "originalRequest": {
@@ -2281,9 +2238,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "5f962174-18d0-4377-9011-79df28bbe6f9",
                             "name": "Internal Server Error",
                             "originalRequest": {
@@ -2336,634 +2290,6 @@
                     "protocolProfileBehavior": {
                         "disableBodyPruning": true
                     }
-                },
-                {
-                    "id": "b99c315f-18ee-4933-bb62-f221bcbf960e",
-                    "name": "Add a document to an upload request via file upload",
-                    "request": {
-                        "name": "Add a document to an upload request via file upload",
-                        "description": {
-                            "content": "This operation adds a document to a specific upload request within a workspace via file upload. The file is passed in the request body as multipart/form-data. The file name is used as the document name.",
-                            "type": "text/plain"
-                        },
-                        "url": {
-                            "path": [
-                                "v1",
-                                "accounts",
-                                "{{accountId}}",
-                                "workspaces",
-                                "{{workspaceId}}",
-                                "upload-requests",
-                                "{{uploadRequestId}}",
-                                "documents"
-                            ],
-                            "host": [
-                                "{{baseUrl}}"
-                            ],
-                            "query": [],
-                            "variable": [
-                                {
-                                    "key": "accountId",
-                                    "description": {
-                                        "content": "(Required) The ID of the account",
-                                        "type": "text/plain"
-                                    },
-                                    "disabled": false
-                                },
-                                {
-                                    "key": "workspaceId",
-                                    "description": {
-                                        "content": "(Required) The ID of the workspace",
-                                        "type": "text/plain"
-                                    },
-                                    "disabled": false
-                                },
-                                {
-                                    "key": "uploadRequestId",
-                                    "description": {
-                                        "content": "(Required) The ID of the upload request",
-                                        "type": "text/plain"
-                                    },
-                                    "disabled": false
-                                }
-                            ]
-                        },
-                        "header": [
-                            {
-                                "description": {},
-                                "key": "Content-Type",
-                                "value": "multipart/form-data"
-                            },
-                            {
-                                "description": {},
-                                "key": "Accept",
-                                "value": "application/json"
-                            }
-                        ],
-                        "method": "POST",
-                        "body": {
-                            "mode": "formdata",
-                            "formdata": [
-                                {
-                                    "description": {
-                                        "content": "The file within the multipart/form-data",
-                                        "type": "text/plain"
-                                    },
-                                    "key": "file",
-                                    "type": "file"
-                                }
-                            ]
-                        }
-                    },
-                    "response": [
-                        {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
-                            "id": "a33326c5-6e86-43c3-a347-5e017eee34ad",
-                            "name": "Document successfully added to upload request",
-                            "originalRequest": {
-                                "url": {
-                                    "path": [
-                                        "v1",
-                                        "accounts",
-                                        "{{accountId}}",
-                                        "workspaces",
-                                        "{{workspaceId}}",
-                                        "upload-requests",
-                                        "{{uploadRequestId}}",
-                                        "documents"
-                                    ],
-                                    "host": [
-                                        "{{baseUrl}}"
-                                    ],
-                                    "query": [],
-                                    "variable": []
-                                },
-                                "header": [
-                                    {
-                                        "key": "Content-Type",
-                                        "value": "multipart/form-data"
-                                    },
-                                    {
-                                        "key": "Accept",
-                                        "value": "application/json"
-                                    },
-                                    {
-                                        "description": {
-                                            "content": "Added as a part of security scheme: oauth2",
-                                            "type": "text/plain"
-                                        },
-                                        "key": "Authorization",
-                                        "value": "<token>"
-                                    }
-                                ],
-                                "method": "POST",
-                                "body": {
-                                    "mode": "formdata",
-                                    "formdata": [
-                                        {
-                                            "description": {
-                                                "content": "The file within the multipart/form-data",
-                                                "type": "text/plain"
-                                            },
-                                            "key": "file",
-                                            "type": "file"
-                                        }
-                                    ]
-                                }
-                            },
-                            "status": "Created",
-                            "code": 201,
-                            "header": [
-                                {
-                                    "key": "Content-Type",
-                                    "value": "application/json"
-                                }
-                            ],
-                            "body": "{\n  \"document_id\": \"<uuid>\",\n  \"document_name\": \"<string>\",\n  \"upload_request_id\": \"<uuid>\"\n}",
-                            "cookie": []
-                        },
-                        {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
-                            "id": "3a26679a-524a-40de-9155-d44b39557f9a",
-                            "name": "Bad request. See ErrorCode and Message for details",
-                            "originalRequest": {
-                                "url": {
-                                    "path": [
-                                        "v1",
-                                        "accounts",
-                                        "{{accountId}}",
-                                        "workspaces",
-                                        "{{workspaceId}}",
-                                        "upload-requests",
-                                        "{{uploadRequestId}}",
-                                        "documents"
-                                    ],
-                                    "host": [
-                                        "{{baseUrl}}"
-                                    ],
-                                    "query": [],
-                                    "variable": []
-                                },
-                                "header": [
-                                    {
-                                        "key": "Content-Type",
-                                        "value": "multipart/form-data"
-                                    },
-                                    {
-                                        "key": "Accept",
-                                        "value": "application/json"
-                                    },
-                                    {
-                                        "description": {
-                                            "content": "Added as a part of security scheme: oauth2",
-                                            "type": "text/plain"
-                                        },
-                                        "key": "Authorization",
-                                        "value": "<token>"
-                                    }
-                                ],
-                                "method": "POST",
-                                "body": {
-                                    "mode": "formdata",
-                                    "formdata": [
-                                        {
-                                            "description": {
-                                                "content": "The file within the multipart/form-data",
-                                                "type": "text/plain"
-                                            },
-                                            "key": "file",
-                                            "type": "file"
-                                        }
-                                    ]
-                                }
-                            },
-                            "status": "Bad Request",
-                            "code": 400,
-                            "header": [
-                                {
-                                    "key": "Content-Type",
-                                    "value": "application/json"
-                                }
-                            ],
-                            "body": "{\n  \"message\": \"<string>\",\n  \"error_code\": \"<string>\"\n}",
-                            "cookie": []
-                        },
-                        {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
-                            "id": "66f91c14-1c05-45fa-afb9-b3456061f23d",
-                            "name": "Not authorized to make this request",
-                            "originalRequest": {
-                                "url": {
-                                    "path": [
-                                        "v1",
-                                        "accounts",
-                                        "{{accountId}}",
-                                        "workspaces",
-                                        "{{workspaceId}}",
-                                        "upload-requests",
-                                        "{{uploadRequestId}}",
-                                        "documents"
-                                    ],
-                                    "host": [
-                                        "{{baseUrl}}"
-                                    ],
-                                    "query": [],
-                                    "variable": []
-                                },
-                                "header": [
-                                    {
-                                        "key": "Content-Type",
-                                        "value": "multipart/form-data"
-                                    },
-                                    {
-                                        "key": "Accept",
-                                        "value": "application/json"
-                                    },
-                                    {
-                                        "description": {
-                                            "content": "Added as a part of security scheme: oauth2",
-                                            "type": "text/plain"
-                                        },
-                                        "key": "Authorization",
-                                        "value": "<token>"
-                                    }
-                                ],
-                                "method": "POST",
-                                "body": {
-                                    "mode": "formdata",
-                                    "formdata": [
-                                        {
-                                            "description": {
-                                                "content": "The file within the multipart/form-data",
-                                                "type": "text/plain"
-                                            },
-                                            "key": "file",
-                                            "type": "file"
-                                        }
-                                    ]
-                                }
-                            },
-                            "status": "Unauthorized",
-                            "code": 401,
-                            "header": [
-                                {
-                                    "key": "Content-Type",
-                                    "value": "application/json"
-                                }
-                            ],
-                            "body": "{\n  \"message\": \"<string>\",\n  \"error_code\": \"<string>\"\n}",
-                            "cookie": []
-                        },
-                        {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
-                            "id": "f5635ff4-54a1-4839-bee6-8e1ff918920a",
-                            "name": "Internal Server Error",
-                            "originalRequest": {
-                                "url": {
-                                    "path": [
-                                        "v1",
-                                        "accounts",
-                                        "{{accountId}}",
-                                        "workspaces",
-                                        "{{workspaceId}}",
-                                        "upload-requests",
-                                        "{{uploadRequestId}}",
-                                        "documents"
-                                    ],
-                                    "host": [
-                                        "{{baseUrl}}"
-                                    ],
-                                    "query": [],
-                                    "variable": []
-                                },
-                                "header": [
-                                    {
-                                        "key": "Content-Type",
-                                        "value": "multipart/form-data"
-                                    },
-                                    {
-                                        "key": "Accept",
-                                        "value": "application/json"
-                                    },
-                                    {
-                                        "description": {
-                                            "content": "Added as a part of security scheme: oauth2",
-                                            "type": "text/plain"
-                                        },
-                                        "key": "Authorization",
-                                        "value": "<token>"
-                                    }
-                                ],
-                                "method": "POST",
-                                "body": {
-                                    "mode": "formdata",
-                                    "formdata": [
-                                        {
-                                            "description": {
-                                                "content": "The file within the multipart/form-data",
-                                                "type": "text/plain"
-                                            },
-                                            "key": "file",
-                                            "type": "file"
-                                        }
-                                    ]
-                                }
-                            },
-                            "status": "Internal Server Error",
-                            "code": 500,
-                            "header": [
-                                {
-                                    "key": "Content-Type",
-                                    "value": "application/json"
-                                }
-                            ],
-                            "body": "{\n  \"message\": \"<string>\",\n  \"error_code\": \"<string>\"\n}",
-                            "cookie": []
-                        }
-                    ],
-                    "event": [],
-                    "protocolProfileBehavior": {
-                        "disableBodyPruning": true
-                    }
-                },
-                {
-                    "id": "e447756b-7368-4d47-bbc5-543b0579eef9",
-                    "name": "Complete an upload request",
-                    "request": {
-                        "name": "Complete an upload request",
-                        "description": {
-                            "content": "This operation completes a specific upload request within a workspace and is intended to be called by the user completing the upload request. Only upload requests that are in progress can be completed.",
-                            "type": "text/plain"
-                        },
-                        "url": {
-                            "path": [
-                                "v1",
-                                "accounts",
-                                "{{accountId}}",
-                                "workspaces",
-                                "{{workspaceId}}",
-                                "upload-requests",
-                                "{{uploadRequestId}}",
-                                "actions",
-                                "complete"
-                            ],
-                            "host": [
-                                "{{baseUrl}}"
-                            ],
-                            "query": [],
-                            "variable": [
-                                {
-                                    "key": "accountId",
-                                    "description": {
-                                        "content": "(Required) The ID of the account",
-                                        "type": "text/plain"
-                                    },
-                                    "disabled": false
-                                },
-                                {
-                                    "key": "workspaceId",
-                                    "description": {
-                                        "content": "(Required) The ID of the workspace",
-                                        "type": "text/plain"
-                                    },
-                                    "disabled": false
-                                },
-                                {
-                                    "key": "uploadRequestId",
-                                    "description": {
-                                        "content": "(Required) The ID of the upload request to complete",
-                                        "type": "text/plain"
-                                    },
-                                    "disabled": false
-                                }
-                            ]
-                        },
-                        "header": [
-                            {
-                                "description": {},
-                                "key": "Accept",
-                                "value": "application/json"
-                            }
-                        ],
-                        "method": "POST",
-                        "body": {}
-                    },
-                    "response": [
-                        {
-                            "_": {
-                                "postman_previewlanguage": "text"
-                            },
-                            "id": "1af9ab18-8e94-4f56-b65f-681ea1d6e785",
-                            "name": "Upload request successfully completed",
-                            "originalRequest": {
-                                "url": {
-                                    "path": [
-                                        "v1",
-                                        "accounts",
-                                        "{{accountId}}",
-                                        "workspaces",
-                                        "{{workspaceId}}",
-                                        "upload-requests",
-                                        "{{uploadRequestId}}",
-                                        "actions",
-                                        "complete"
-                                    ],
-                                    "host": [
-                                        "{{baseUrl}}"
-                                    ],
-                                    "query": [],
-                                    "variable": []
-                                },
-                                "header": [
-                                    {
-                                        "description": {
-                                            "content": "Added as a part of security scheme: oauth2",
-                                            "type": "text/plain"
-                                        },
-                                        "key": "Authorization",
-                                        "value": "<token>"
-                                    }
-                                ],
-                                "method": "POST",
-                                "body": {}
-                            },
-                            "status": "No Content",
-                            "code": 204,
-                            "header": [],
-                            "cookie": []
-                        },
-                        {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
-                            "id": "1b324bb4-1858-49b6-99ba-0489c13c59e9",
-                            "name": "Bad request. See ErrorCode and Message for details",
-                            "originalRequest": {
-                                "url": {
-                                    "path": [
-                                        "v1",
-                                        "accounts",
-                                        "{{accountId}}",
-                                        "workspaces",
-                                        "{{workspaceId}}",
-                                        "upload-requests",
-                                        "{{uploadRequestId}}",
-                                        "actions",
-                                        "complete"
-                                    ],
-                                    "host": [
-                                        "{{baseUrl}}"
-                                    ],
-                                    "query": [],
-                                    "variable": []
-                                },
-                                "header": [
-                                    {
-                                        "key": "Accept",
-                                        "value": "application/json"
-                                    },
-                                    {
-                                        "description": {
-                                            "content": "Added as a part of security scheme: oauth2",
-                                            "type": "text/plain"
-                                        },
-                                        "key": "Authorization",
-                                        "value": "<token>"
-                                    }
-                                ],
-                                "method": "POST",
-                                "body": {}
-                            },
-                            "status": "Bad Request",
-                            "code": 400,
-                            "header": [
-                                {
-                                    "key": "Content-Type",
-                                    "value": "application/json"
-                                }
-                            ],
-                            "body": "{\n  \"message\": \"<string>\",\n  \"error_code\": \"<string>\"\n}",
-                            "cookie": []
-                        },
-                        {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
-                            "id": "0e5dd67b-595d-4bfc-8b74-695e28d7ad49",
-                            "name": "Not authorized to make this request",
-                            "originalRequest": {
-                                "url": {
-                                    "path": [
-                                        "v1",
-                                        "accounts",
-                                        "{{accountId}}",
-                                        "workspaces",
-                                        "{{workspaceId}}",
-                                        "upload-requests",
-                                        "{{uploadRequestId}}",
-                                        "actions",
-                                        "complete"
-                                    ],
-                                    "host": [
-                                        "{{baseUrl}}"
-                                    ],
-                                    "query": [],
-                                    "variable": []
-                                },
-                                "header": [
-                                    {
-                                        "key": "Accept",
-                                        "value": "application/json"
-                                    },
-                                    {
-                                        "description": {
-                                            "content": "Added as a part of security scheme: oauth2",
-                                            "type": "text/plain"
-                                        },
-                                        "key": "Authorization",
-                                        "value": "<token>"
-                                    }
-                                ],
-                                "method": "POST",
-                                "body": {}
-                            },
-                            "status": "Unauthorized",
-                            "code": 401,
-                            "header": [
-                                {
-                                    "key": "Content-Type",
-                                    "value": "application/json"
-                                }
-                            ],
-                            "body": "{\n  \"message\": \"<string>\",\n  \"error_code\": \"<string>\"\n}",
-                            "cookie": []
-                        },
-                        {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
-                            "id": "444f8584-f815-45b4-b2bb-1f683fa7d84c",
-                            "name": "Internal Server Error",
-                            "originalRequest": {
-                                "url": {
-                                    "path": [
-                                        "v1",
-                                        "accounts",
-                                        "{{accountId}}",
-                                        "workspaces",
-                                        "{{workspaceId}}",
-                                        "upload-requests",
-                                        "{{uploadRequestId}}",
-                                        "actions",
-                                        "complete"
-                                    ],
-                                    "host": [
-                                        "{{baseUrl}}"
-                                    ],
-                                    "query": [],
-                                    "variable": []
-                                },
-                                "header": [
-                                    {
-                                        "key": "Accept",
-                                        "value": "application/json"
-                                    },
-                                    {
-                                        "description": {
-                                            "content": "Added as a part of security scheme: oauth2",
-                                            "type": "text/plain"
-                                        },
-                                        "key": "Authorization",
-                                        "value": "<token>"
-                                    }
-                                ],
-                                "method": "POST",
-                                "body": {}
-                            },
-                            "status": "Internal Server Error",
-                            "code": 500,
-                            "header": [
-                                {
-                                    "key": "Content-Type",
-                                    "value": "application/json"
-                                }
-                            ],
-                            "body": "{\n  \"message\": \"<string>\",\n  \"error_code\": \"<string>\"\n}",
-                            "cookie": []
-                        }
-                    ],
-                    "event": [],
-                    "protocolProfileBehavior": {
-                        "disableBodyPruning": true
-                    }
                 }
             ],
             "event": []
@@ -2982,7 +2308,7 @@
                     "request": {
                         "name": "Gets workspaces available to the calling user",
                         "description": {
-                            "content": "This operation retrieves a list of workspaces available to the calling user. It returns basic information about each workspace, including its unique identifier (ID), name, and metadata such as when it was created and by whom.\n\nPagination is supported by passing `start_position` and `count` in the request. The response will include `resultSetSize`, `start_position`, and `end_position` which may be utilized for subsequent requests.",
+                            "content": "This operation retrieves a list of workspaces available to the calling user. It returns basic information about each workspace, including its unique identifier (ID), name, and metadata such as when it was created and by whom.\n\nPagination is supported by passing `start_position` and `count` in the request. The response will include `resultSetSize`, `start_position`, and `end_position` which may be utilized for subsequent requests.\n\n[Required authentication scopes](/docs/workspaces-api/auth/): `dtr.rooms.read`",
                             "type": "text/plain"
                         },
                         "url": {
@@ -3028,7 +2354,9 @@
                         },
                         "header": [
                             {
-                                "description": {},
+                                "description": {
+                                    "type": "text/plain"
+                                },
                                 "key": "Accept",
                                 "value": "application/json"
                             }
@@ -3038,9 +2366,6 @@
                     },
                     "response": [
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "403ec3b2-8432-4700-8adc-9b87264d40d4",
                             "name": "Workspaces successfully retrieved",
                             "originalRequest": {
@@ -3105,9 +2430,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "29ca4f11-bc3b-4aa3-89b8-af9d52d5ee46",
                             "name": "Bad request. See ErrorCode and Message for details",
                             "originalRequest": {
@@ -3172,9 +2494,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "5fb70880-8a0f-4aaf-8252-c257cfd7fd47",
                             "name": "Not authorized to make this request",
                             "originalRequest": {
@@ -3239,9 +2558,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "5be6c6d2-bc40-464a-a8e6-eb2090f4ab65",
                             "name": "Internal Server Error",
                             "originalRequest": {
@@ -3317,7 +2633,7 @@
                     "request": {
                         "name": "Creates a new workspace",
                         "description": {
-                            "content": "This operation creates a new workspace. The calling user is automatically added as a member of the workspace with the role of Manage.\n\nOnce created, the `workspace_id` is utilized to associate tasks such as envelopes. Participants on tasks will automatically be added to the workspace with the Participate role.",
+                            "content": "Creates a new workspace that can include draft or in-progress envelopes, upload requests, and documents. A workspace is a collaborative hub in the Docusign platform where teams organize and track related agreements and supporting documents, while recipients get a clearer, consolidated place to complete their tasks.\n\nWith this operation, you can:\n- Create a branded workspace that serves as the central place for your team, client, project, or transaction.\n- Link existing envelopes (created via the <a href=\"https://developers.docusign.com/docs/esign-rest-api/\">eSignature API</a>) or add in-flight ones so they are tracked together under a single workspace.\n- Create upload requests (for example, \"Proof of Identity\") and assign them to specific recipients so you can collect documents in one organized hub.\n- Trigger a single batch send for all workspace tasks, using smart notifications so participants are informed across envelopes and upload requests without being over-notified.\n\n<b>Workspaces orchestration over envelopes and tasks</b>\nWorkspaces acts as an orchestration layer on top of the eSign API. You create envelopes with eSign, and Workspaces builds on them to group, send, and coordinate envelopes, upload requests, and participants in one place.\n- Light-lift integration: Create envelopes with status: \"created\" via the eSign API, then call createWorkspace with their IDs (and any upload requests). Workspaces imports them into one container.\n- Centralized sending: Workspaces batch-sends all associated envelopes and upload requests, updating their status to sent so you don't have to send each envelope or task individually.\n- Participant orchestration: Invite internal team members into the workspace so they can see all envelopes and upload requests in one place, help manage tasks, and collaborate on client work.\n- Smart notifications: Workspace notifications replace most envelope-level emails, keeping inboxes clean while still alerting participants when new tasks are added after they've viewed the portal.\n- Single portal entry: Recipients receive one invitation into a secure, branded workspace view where they can review, sign, and upload everything in a single session.\n\nThe recommended way to use createWorkspace is the all-in-one pattern. In a single call, you create the workspace, import any draft envelopes you already built with the eSign API, attach upload requests, and trigger a batch send. This keeps your existing eSign integration mostly unchanged. You still create envelopes with status: \"created\", and Workspaces handles grouping, sending, and participant coordination for everything in one place.\n\n[Required authentication scopes](/docs/workspaces-api/auth/): `dtr.rooms.write`",
                             "type": "text/plain"
                         },
                         "url": {
@@ -3344,12 +2660,16 @@
                         },
                         "header": [
                             {
-                                "description": {},
+                                "description": {
+                                    "type": "text/plain"
+                                },
                                 "key": "Content-Type",
                                 "value": "application/json"
                             },
                             {
-                                "description": {},
+                                "description": {
+                                    "type": "text/plain"
+                                },
                                 "key": "Accept",
                                 "value": "application/json"
                             }
@@ -3357,7 +2677,7 @@
                         "method": "POST",
                         "body": {
                             "mode": "raw",
-                            "raw": "{\n  \"name\": \"<string>\",\n  \"brand_id\": \"<uuid>\"\n}",
+                            "raw": "{\n  \"name\": \"<string>\",\n  \"brand_id\": \"<uuid>\",\n  \"envelope_ids\": [\n    \"<uuid>\",\n    \"<uuid>\"\n  ],\n  \"upload_requests\": [\n    {\n      \"assignments\": [\n        {\n          \"email\": \"<string>\",\n          \"first_name\": \"<string>\",\n          \"last_name\": \"<string>\"\n        },\n        {\n          \"email\": \"<string>\",\n          \"first_name\": \"<string>\",\n          \"last_name\": \"<string>\"\n        }\n      ],\n      \"description\": \"<string>\",\n      \"name\": \"<string>\",\n      \"due_date\": \"<dateTime>\",\n      \"status\": \"in_progress\"\n    },\n    {\n      \"assignments\": [\n        {\n          \"email\": \"<string>\",\n          \"first_name\": \"<string>\",\n          \"last_name\": \"<string>\"\n        },\n        {\n          \"email\": \"<string>\",\n          \"first_name\": \"<string>\",\n          \"last_name\": \"<string>\"\n        }\n      ],\n      \"description\": \"<string>\",\n      \"name\": \"<string>\",\n      \"due_date\": \"<dateTime>\",\n      \"status\": \"draft\"\n    }\n  ],\n  \"batch_send\": \"<boolean>\"\n}",
                             "options": {
                                 "raw": {
                                     "headerFamily": "json",
@@ -3368,9 +2688,6 @@
                     },
                     "response": [
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "3ba5a363-f4fd-41ac-b838-e05f8b37d9cb",
                             "name": "Workspace successfully created",
                             "originalRequest": {
@@ -3429,9 +2746,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "7a39fa78-e1b3-4175-9f3a-370a4bf6c6ca",
                             "name": "Bad request. See ErrorCode and Message for details",
                             "originalRequest": {
@@ -3490,9 +2804,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "54863fe8-e7a8-4485-abf6-b7b0d5c87b46",
                             "name": "Not authorized to make this request",
                             "originalRequest": {
@@ -3551,9 +2862,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "0d2ec66a-f70e-470c-9186-4d08f20e88bf",
                             "name": "Internal Server Error",
                             "originalRequest": {
@@ -3618,12 +2926,12 @@
                     }
                 },
                 {
-                    "id": "48b77cda-9981-4b88-8fb5-c81abfe82730",
-                    "name": "Returns details about the workspace",
+                    "id": "820cb3e9-4757-49bf-bac9-957ae2bf84fd",
+                    "name": "Updates an existing workspace",
                     "request": {
-                        "name": "Returns details about the workspace",
+                        "name": "Updates an existing workspace",
                         "description": {
-                            "content": "This operation retrieves details about a specific workspace. It returns the workspace's unique identifier (ID), name, and metadata such as when it was created and by whom.",
+                            "content": "This operation updates details about a specific workspace. It returns the workspace's unique identifier (ID), name, and metadata such as when it was created and by whom.",
                             "type": "text/plain"
                         },
                         "url": {
@@ -3659,7 +2967,314 @@
                         },
                         "header": [
                             {
-                                "description": {},
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "method": "PUT",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"<string>\"\n}",
+                            "options": {
+                                "raw": {
+                                    "headerFamily": "json",
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    },
+                    "response": [
+                        {
+                            "id": "19eed821-3e17-47f1-9f51-e5b4a2f5e9a5",
+                            "name": "Workspace successfully updated",
+                            "originalRequest": {
+                                "url": {
+                                    "path": [
+                                        "v1",
+                                        "accounts",
+                                        "{{accountId}}",
+                                        "workspaces",
+                                        "{{workspaceId}}"
+                                    ],
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "query": [],
+                                    "variable": []
+                                },
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "description": {
+                                            "content": "Added as a part of security scheme: oauth2",
+                                            "type": "text/plain"
+                                        },
+                                        "key": "Authorization",
+                                        "value": "<token>"
+                                    }
+                                ],
+                                "method": "PUT",
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n  \"name\": \"<string>\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "headerFamily": "json",
+                                            "language": "json"
+                                        }
+                                    }
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "body": "{\n  \"workspace_id\": \"<uuid>\",\n  \"name\": \"<string>\",\n  \"created_date\": \"<dateTime>\",\n  \"created_by_user_id\": \"<uuid>\",\n  \"workspace_owner_ids\": [\n    \"<uuid>\",\n    \"<uuid>\"\n  ]\n}",
+                            "cookie": []
+                        },
+                        {
+                            "id": "63adf176-903e-4d2b-b6b9-9450ee9d986c",
+                            "name": "Bad request. See ErrorCode and Message for details",
+                            "originalRequest": {
+                                "url": {
+                                    "path": [
+                                        "v1",
+                                        "accounts",
+                                        "{{accountId}}",
+                                        "workspaces",
+                                        "{{workspaceId}}"
+                                    ],
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "query": [],
+                                    "variable": []
+                                },
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "description": {
+                                            "content": "Added as a part of security scheme: oauth2",
+                                            "type": "text/plain"
+                                        },
+                                        "key": "Authorization",
+                                        "value": "<token>"
+                                    }
+                                ],
+                                "method": "PUT",
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n  \"name\": \"<string>\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "headerFamily": "json",
+                                            "language": "json"
+                                        }
+                                    }
+                                }
+                            },
+                            "status": "Bad Request",
+                            "code": 400,
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "body": "{\n  \"message\": \"<string>\",\n  \"errorCode\": \"<string>\"\n}",
+                            "cookie": []
+                        },
+                        {
+                            "id": "8179ef2a-2075-4794-91da-33f1c7f4b6cd",
+                            "name": "Not authorized to make this request",
+                            "originalRequest": {
+                                "url": {
+                                    "path": [
+                                        "v1",
+                                        "accounts",
+                                        "{{accountId}}",
+                                        "workspaces",
+                                        "{{workspaceId}}"
+                                    ],
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "query": [],
+                                    "variable": []
+                                },
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "description": {
+                                            "content": "Added as a part of security scheme: oauth2",
+                                            "type": "text/plain"
+                                        },
+                                        "key": "Authorization",
+                                        "value": "<token>"
+                                    }
+                                ],
+                                "method": "PUT",
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n  \"name\": \"<string>\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "headerFamily": "json",
+                                            "language": "json"
+                                        }
+                                    }
+                                }
+                            },
+                            "status": "Unauthorized",
+                            "code": 401,
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "body": "{\n  \"message\": \"<string>\",\n  \"errorCode\": \"<string>\"\n}",
+                            "cookie": []
+                        },
+                        {
+                            "id": "653aff25-0df8-4075-beb2-a76bc4a5b84a",
+                            "name": "Internal Server Error",
+                            "originalRequest": {
+                                "url": {
+                                    "path": [
+                                        "v1",
+                                        "accounts",
+                                        "{{accountId}}",
+                                        "workspaces",
+                                        "{{workspaceId}}"
+                                    ],
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "query": [],
+                                    "variable": []
+                                },
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "description": {
+                                            "content": "Added as a part of security scheme: oauth2",
+                                            "type": "text/plain"
+                                        },
+                                        "key": "Authorization",
+                                        "value": "<token>"
+                                    }
+                                ],
+                                "method": "PUT",
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n  \"name\": \"<string>\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "headerFamily": "json",
+                                            "language": "json"
+                                        }
+                                    }
+                                }
+                            },
+                            "status": "Internal Server Error",
+                            "code": 500,
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "body": "{\n  \"message\": \"<string>\",\n  \"errorCode\": \"<string>\"\n}",
+                            "cookie": []
+                        }
+                    ],
+                    "event": [],
+                    "protocolProfileBehavior": {
+                        "disableBodyPruning": true
+                    }
+                },
+                {
+                    "id": "48b77cda-9981-4b88-8fb5-c81abfe82730",
+                    "name": "Returns details about the workspace",
+                    "request": {
+                        "name": "Returns details about the workspace",
+                        "description": {
+                            "content": "**Note:** This endpoint is in beta.\n\nThis operation retrieves details about a specific workspace. It returns the workspace's unique identifier (ID), name, and metadata such as when it was created and by whom.\n\n[Required authentication scopes](/docs/workspaces-api/auth/): `dtr.rooms.read`",
+                            "type": "text/plain"
+                        },
+                        "url": {
+                            "path": [
+                                "v1",
+                                "accounts",
+                                "{{accountId}}",
+                                "workspaces",
+                                "{{workspaceId}}"
+                            ],
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "query": [],
+                            "variable": [
+                                {
+                                    "key": "accountId",
+                                    "description": {
+                                        "content": "(Required) The ID of the account",
+                                        "type": "text/plain"
+                                    },
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "workspaceId",
+                                    "description": {
+                                        "content": "(Required) The ID of the workspace",
+                                        "type": "text/plain"
+                                    },
+                                    "disabled": false
+                                }
+                            ]
+                        },
+                        "header": [
+                            {
+                                "description": {
+                                    "type": "text/plain"
+                                },
                                 "key": "Accept",
                                 "value": "application/json"
                             }
@@ -3669,9 +3284,6 @@
                     },
                     "response": [
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "ce87b71a-c5e9-4db6-a7b7-d9d3a906803c",
                             "name": "Workspace successfully retrieved",
                             "originalRequest": {
@@ -3718,9 +3330,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "7aea13d1-362b-4e36-8179-e05cbff4a99e",
                             "name": "Bad request. See ErrorCode and Message for details",
                             "originalRequest": {
@@ -3767,9 +3376,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "e501fab7-b893-4e01-aad1-375a38595e83",
                             "name": "Not authorized to make this request",
                             "originalRequest": {
@@ -3816,9 +3422,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "556c2335-b74b-456d-95f0-e7793376cb81",
                             "name": "Internal Server Error",
                             "originalRequest": {
@@ -3876,7 +3479,7 @@
                     "request": {
                         "name": "Returns the roles the caller can assign to workspace users",
                         "description": {
-                            "content": "This operation returns roles that are assignable to users in the workspace based on the caller's role in the workspace. Roles available include Manage (internal) and Participate (external). Participate is the default role.\n\nUsers within the account are considered \"Internal\" and may be assigned any role. Users outside the account are considered \"External\" and may only be assigned \"External\" roles.\n\nPagination is supported by passing `start_position` and `count` in the request. The response will include `resultSetSize`, `start_position`, and `end_position` which may be utilized for subsequent requests.",
+                            "content": "**Note:** This endpoint is in beta.\n\nThis operation returns roles that are assignable to users in the workspace based on the caller's role in the workspace. Roles available include Manage (internal) and Participate (external). Participate is the default role.\n\nUsers within the account are considered \"Internal\" and may be assigned any role. Users outside the account are considered \"External\" and may only be assigned \"External\" roles.\n\nPagination is supported by passing `start_position` and `count` in the request. The response will include `resultSetSize`, `start_position`, and `end_position` which may be utilized for subsequent requests.\n\n[Required authentication scopes](/docs/workspaces-api/auth/): `dtr.company.read`",
                             "type": "text/plain"
                         },
                         "url": {
@@ -3941,7 +3544,9 @@
                         },
                         "header": [
                             {
-                                "description": {},
+                                "description": {
+                                    "type": "text/plain"
+                                },
                                 "key": "Accept",
                                 "value": "application/json"
                             }
@@ -3951,9 +3556,6 @@
                     },
                     "response": [
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "4ca30a5f-8d59-435e-a8cc-dcac8b51a817",
                             "name": "Assignable roles successfully retrieved",
                             "originalRequest": {
@@ -4029,9 +3631,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "68debfa2-5021-4e4b-914b-19bd4a72be8b",
                             "name": "Bad request. See ErrorCode and Message for details",
                             "originalRequest": {
@@ -4107,9 +3706,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "332ba3cd-0564-4e88-914d-3578dde289c6",
                             "name": "Not authorized to make this request",
                             "originalRequest": {
@@ -4185,9 +3781,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "30cadcbd-fe56-4191-bcb8-82cf62d1eb61",
                             "name": "Internal Server Error",
                             "originalRequest": {
@@ -4274,7 +3867,7 @@
                     "request": {
                         "name": "Creates an envelope with the given documents. Returns the ID of the created envelope",
                         "description": {
-                            "content": "This operation creates an envelope associated with the workspace. Using the `envelope_id` from the response, the [eSignature API](https://developers.docusign.com/docs/esign-rest-api/) may be utilized to modify the envelope and ultimately send it.\n\nEnvelope recipients will automatically be granted Participate access to the workspace. Envelope recipients will receive consolidated notifications from Docusign Workspaces rather than standard individual envelope notifications.\n\nDocusign Connect events may be utilized to receive updates to individual envelope events.\n\nThe `envelopes` operation on the workspace may be utilized to query the status of all the envelopes in the workspace.\n\nWhen `document_ids` is empty or excluded, the envelope is created without any documents from the workspace. eSignature API calls, including adding documents and templates, may be utilized to modify the envelope before it is sent. The eSignature API must be utilized to send the envelope.",
+                            "content": "**Note:** This endpoint is in beta.\n\nThis operation creates an envelope associated with the workspace. Using the `envelope_id` from the response, the [eSignature API](https://developers.docusign.com/docs/esign-rest-api/) may be utilized to modify the envelope and ultimately send it.\n\nEnvelope recipients will automatically be granted Participate access to the workspace. Envelope recipients will receive consolidated notifications from Docusign Workspaces rather than standard individual envelope notifications.\n\nDocusign Connect events may be utilized to receive updates to individual envelope events.\n\nThe `envelopes` operation on the workspace may be utilized to query the status of all the envelopes in the workspace.\n\nWhen `document_ids` is empty or excluded, the envelope is created without any documents from the workspace. eSignature API calls, including adding documents and templates, may be utilized to modify the envelope before it is sent. The eSignature API must be utilized to send the envelope.\n\n[Required authentication scopes](/docs/workspaces-api/auth/): `dtr.rooms.write`",
                             "type": "text/plain"
                         },
                         "url": {
@@ -4311,12 +3904,16 @@
                         },
                         "header": [
                             {
-                                "description": {},
+                                "description": {
+                                    "type": "text/plain"
+                                },
                                 "key": "Content-Type",
                                 "value": "application/json"
                             },
                             {
-                                "description": {},
+                                "description": {
+                                    "type": "text/plain"
+                                },
                                 "key": "Accept",
                                 "value": "application/json"
                             }
@@ -4335,9 +3932,6 @@
                     },
                     "response": [
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "43bd8540-8c3a-447a-aa71-43b11d30fe34",
                             "name": "The envelope was successfully created",
                             "originalRequest": {
@@ -4398,9 +3992,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "de0f7762-987c-4518-a404-e292ae6eac05",
                             "name": "Bad request. See ErrorCode and Message for details",
                             "originalRequest": {
@@ -4461,9 +4052,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "032bac04-4389-405c-887e-fca300d4be22",
                             "name": "Not authorized to make this request",
                             "originalRequest": {
@@ -4524,9 +4112,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "c00501a2-ac79-48c1-9ac1-11452119add5",
                             "name": "Internal Server Error",
                             "originalRequest": {
@@ -4598,7 +4183,7 @@
                     "request": {
                         "name": "Returns the envelopes associated with the given workspace",
                         "description": {
-                            "content": "This operation retrieves a list of all associated workspace envelopes. The [`status`](https://support.docusign.com/s/document-item?bundleId=oeq1643226594604&topicId=wdm1578456348227.html) on each envelope can be used to track envelope progress. Statuses are formatted as ProperCase. e.g. `Sent`, `WaitingForOthers`, `Completed`, etc.\n\nBased on the permissions of the caller, additional envelope details may be retrieved from the [eSignature API](https://developers.docusign.com/docs/esign-rest-api/) using the `envelope_id`.",
+                            "content": "**Note:** This endpoint is in beta.\n\nThis operation retrieves a list of all associated workspace envelopes. The [`status`](https://support.docusign.com/s/document-item?bundleId=oeq1643226594604&topicId=wdm1578456348227.html) on each envelope can be used to track envelope progress. Statuses are formatted as ProperCase. e.g. `Sent`, `WaitingForOthers`, `Completed`, etc.\n\nBased on the permissions of the caller, additional envelope details may be retrieved from the [eSignature API](https://developers.docusign.com/docs/esign-rest-api/) using the `envelope_id`.\n\n[Required authentication scopes](/docs/workspaces-api/auth/): `dtr.rooms.read`",
                             "type": "text/plain"
                         },
                         "url": {
@@ -4635,7 +4220,9 @@
                         },
                         "header": [
                             {
-                                "description": {},
+                                "description": {
+                                    "type": "text/plain"
+                                },
                                 "key": "Accept",
                                 "value": "application/json"
                             }
@@ -4645,9 +4232,6 @@
                     },
                     "response": [
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "efc1713f-2274-4deb-b048-eab26d71ca92",
                             "name": "Envelopes successfully retrieved",
                             "originalRequest": {
@@ -4695,9 +4279,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "8bea0929-416f-4cf7-9c8e-883031a16f0d",
                             "name": "Bad request. See ErrorCode and Message for details",
                             "originalRequest": {
@@ -4745,9 +4326,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "97970807-d19c-4937-8738-dd63a1ac1c94",
                             "name": "Not authorized to make this request",
                             "originalRequest": {
@@ -4795,9 +4373,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "f466628d-1ff2-4558-a9c2-6ba3347db37c",
                             "name": "Internal Server Error",
                             "originalRequest": {
@@ -4867,7 +4442,7 @@
                     "request": {
                         "name": "Get documents in the workspace accessible to the calling user",
                         "description": {
-                            "content": "This operation retrieves the documents in the workspace that are accessible to the calling user. Documents may be added directly or automatically through tasks such as envelopes. Documents may be used to create envelopes.\n\nPagination is supported by passing `start_position` and `count` in the request. The response will include `resultSetSize`, `start_position`, and `end_position` which may be utilized for subsequent requests.",
+                            "content": "This operation retrieves the documents in the workspace that are accessible to the calling user. Documents may be added directly or automatically through tasks such as envelopes. Documents may be used to create envelopes.\n\nPagination is supported by passing `start_position` and `count` in the request. The response will include `resultSetSize`, `start_position`, and `end_position` which may be utilized for subsequent requests.\n\n[Required authentication scopes](/docs/workspaces-api/auth/): `dtr.rooms.read`",
                             "type": "text/plain"
                         },
                         "url": {
@@ -4932,7 +4507,9 @@
                         },
                         "header": [
                             {
-                                "description": {},
+                                "description": {
+                                    "type": "text/plain"
+                                },
                                 "key": "Accept",
                                 "value": "application/json"
                             }
@@ -4942,9 +4519,6 @@
                     },
                     "response": [
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "db8ed9e5-7dda-45d2-912b-117808f0947b",
                             "name": "Documents successfully retrieved",
                             "originalRequest": {
@@ -5020,9 +4594,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "190a1995-8c08-489f-99da-9ca3365df8b9",
                             "name": "Bad request. See ErrorCode and Message for details",
                             "originalRequest": {
@@ -5098,9 +4669,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "d938458f-c5fa-459c-b03a-38c891663a60",
                             "name": "Not authorized to make this request",
                             "originalRequest": {
@@ -5176,9 +4744,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "29c25f5e-1f83-4812-aa8e-1f5d5c1ca466",
                             "name": "Internal Server Error",
                             "originalRequest": {
@@ -5265,7 +4830,7 @@
                     "request": {
                         "name": "Add a document to a workspace via file contents upload",
                         "description": {
-                            "content": "This operation adds a document to a workspace via file contents upload. The file is passed in the request body as a multipart/form-data file. The file name is used as the document name.\n\nOnce added, it may be used to create an envelope associated with the workspace.",
+                            "content": "**Note:** This endpoint is in beta.\n\nThis operation adds a document to a workspace via file contents upload. The file is passed in the request body as a multipart/form-data file. The file name is used as the document name.\n\nOnce added, it may be used to create an envelope associated with the workspace.\n\n[Required authentication scopes](/docs/workspaces-api/auth/): `dtr.documents.write`",
                             "type": "text/plain"
                         },
                         "url": {
@@ -5302,12 +4867,16 @@
                         },
                         "header": [
                             {
-                                "description": {},
+                                "description": {
+                                    "type": "text/plain"
+                                },
                                 "key": "Content-Type",
                                 "value": "multipart/form-data"
                             },
                             {
-                                "description": {},
+                                "description": {
+                                    "type": "text/plain"
+                                },
                                 "key": "Accept",
                                 "value": "application/json"
                             }
@@ -5318,7 +4887,7 @@
                             "formdata": [
                                 {
                                     "description": {
-                                        "content": "The file within the multipart/form-data",
+                                        "content": "The file within the multipart/form-data. Maximum allowed size: 50MB",
                                         "type": "text/plain"
                                     },
                                     "key": "file",
@@ -5329,9 +4898,6 @@
                     },
                     "response": [
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "a69e2310-9bfd-4814-b370-a5286009c61e",
                             "name": "Document successfully added",
                             "originalRequest": {
@@ -5395,9 +4961,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "69afa5d9-32e6-46d1-9723-c7a979278696",
                             "name": "Bad request. See ErrorCode and Message for details",
                             "originalRequest": {
@@ -5461,9 +5024,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "5134bcfd-f011-430f-ae01-dc5813ce9f44",
                             "name": "Not authorized to make this request",
                             "originalRequest": {
@@ -5527,9 +5087,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "f38f8739-2dd8-4d8d-87f5-eae676477460",
                             "name": "Internal Server Error",
                             "originalRequest": {
@@ -5604,7 +5161,7 @@
                     "request": {
                         "name": "Get information about the document",
                         "description": {
-                            "content": "This operation retrieves information about the document. The response includes the document ID, name, and metadata.",
+                            "content": "This operation retrieves information about the document. The response includes the document ID, name, and metadata.\n\n[Required authentication scopes](/docs/workspaces-api/auth/): `dtr.documents.read`",
                             "type": "text/plain"
                         },
                         "url": {
@@ -5650,7 +5207,9 @@
                         },
                         "header": [
                             {
-                                "description": {},
+                                "description": {
+                                    "type": "text/plain"
+                                },
                                 "key": "Accept",
                                 "value": "application/json"
                             }
@@ -5660,9 +5219,6 @@
                     },
                     "response": [
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "274ad682-6a4c-4776-9533-a7bc86ee6a34",
                             "name": "Document successfully retrieved",
                             "originalRequest": {
@@ -5711,9 +5267,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "abf17f17-3e75-4a5a-9791-ab3d1ea1d44b",
                             "name": "Bad request. See ErrorCode and Message for details",
                             "originalRequest": {
@@ -5762,9 +5315,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "851a1fd4-5e1f-4238-9f6a-24950efe0f67",
                             "name": "Not authorized to make this request",
                             "originalRequest": {
@@ -5813,9 +5363,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "24eedd46-f043-466e-8644-d248f27367c0",
                             "name": "Internal Server Error",
                             "originalRequest": {
@@ -5875,7 +5422,7 @@
                     "request": {
                         "name": "Deletes a document in the workspace",
                         "description": {
-                            "content": "This operation permanently deletes a document by ID.",
+                            "content": "This operation permanently deletes a document by ID.\n\n[Required authentication scopes](/docs/workspaces-api/auth/): `dtr.documents.write`",
                             "type": "text/plain"
                         },
                         "url": {
@@ -5921,7 +5468,9 @@
                         },
                         "header": [
                             {
-                                "description": {},
+                                "description": {
+                                    "type": "text/plain"
+                                },
                                 "key": "Accept",
                                 "value": "application/json"
                             }
@@ -5931,9 +5480,6 @@
                     },
                     "response": [
                         {
-                            "_": {
-                                "postman_previewlanguage": "text"
-                            },
                             "id": "736b1edd-8788-4c84-b244-7f6e9e1d5fff",
                             "name": "Document has been successfully deleted",
                             "originalRequest": {
@@ -5972,9 +5518,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "9bfe9f68-035c-4bc9-96f2-4edb6593650e",
                             "name": "Bad request. See ErrorCode and Message for details",
                             "originalRequest": {
@@ -6023,9 +5566,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "1e35509a-058b-4b68-87eb-81b9f2142441",
                             "name": "Not authorized to make this request",
                             "originalRequest": {
@@ -6074,9 +5614,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "7adaeb1a-21a0-439a-be6d-367f5dcd0aef",
                             "name": "Internal Server Error",
                             "originalRequest": {
@@ -6136,7 +5673,7 @@
                     "request": {
                         "name": "Get the file contents of the document",
                         "description": {
-                            "content": "This operation retrieves the file contents of the document. The file is returned as a stream in the response body. The Content-Disposition response header contains the document name as the `filename`.",
+                            "content": "This operation retrieves the file contents of the document. The file is returned as a stream in the response body. The Content-Disposition response header contains the document name as the `filename`.\n\n[Required authentication scopes](/docs/workspaces-api/auth/): `dtr.documents.read`",
                             "type": "text/plain"
                         },
                         "url": {
@@ -6183,7 +5720,9 @@
                         },
                         "header": [
                             {
-                                "description": {},
+                                "description": {
+                                    "type": "text/plain"
+                                },
                                 "key": "Accept",
                                 "value": "application/octet-stream"
                             }
@@ -6193,9 +5732,6 @@
                     },
                     "response": [
                         {
-                            "_": {
-                                "postman_previewlanguage": "text"
-                            },
                             "id": "a18574d8-4005-4b4a-97f7-9abeee0e9764",
                             "name": "Document successfully retrieved.",
                             "originalRequest": {
@@ -6245,9 +5781,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "ce0dad59-6c09-4783-81f1-43537bd7a555",
                             "name": "Bad request. See ErrorCode and Message for details",
                             "originalRequest": {
@@ -6297,9 +5830,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "89eb5525-4ced-483c-be18-3d852b1ef98b",
                             "name": "Not authorized to make this request",
                             "originalRequest": {
@@ -6349,9 +5879,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "9d9198b4-7575-4653-bda2-0045a44c7c0a",
                             "name": "Internal Server Error",
                             "originalRequest": {
@@ -6423,7 +5950,7 @@
                     "request": {
                         "name": "Retrieves the list of users in the given workspace",
                         "description": {
-                            "content": "This operations retrieves the users in a workspace. Users sent envelopes or assigned tasks will automatically be added to the workspace with the Participate role.\n\nPagination is supported by passing `start_position` and `count` in the request. The response will include `resultSetSize`, `start_position`, and `end_position` which may be utilized for subsequent requests.",
+                            "content": "This operations retrieves the users in a workspace. Users sent envelopes or assigned tasks will automatically be added to the workspace with the Participate role.\n\nPagination is supported by passing `start_position` and `count` in the request. The response will include `resultSetSize`, `start_position`, and `end_position` which may be utilized for subsequent requests.\n\n[Required authentication scopes](/docs/workspaces-api/auth/): `dtr.rooms.read`",
                             "type": "text/plain"
                         },
                         "url": {
@@ -6473,7 +6000,7 @@
                                         "type": "text/plain"
                                     },
                                     "key": "sort",
-                                    "value": "last_name_asc"
+                                    "value": "first_name_desc"
                                 }
                             ],
                             "variable": [
@@ -6497,7 +6024,9 @@
                         },
                         "header": [
                             {
-                                "description": {},
+                                "description": {
+                                    "type": "text/plain"
+                                },
                                 "key": "Accept",
                                 "value": "application/json"
                             }
@@ -6507,9 +6036,6 @@
                     },
                     "response": [
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "660668c4-b27c-4b5f-b835-9ca5a7f627bf",
                             "name": "The workspace user was successfully retrieved",
                             "originalRequest": {
@@ -6594,9 +6120,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "e6509402-2ebc-4f33-bac5-8966e092aff1",
                             "name": "Bad request. See ErrorCode and Message for details",
                             "originalRequest": {
@@ -6681,9 +6204,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "7c7ac46e-0b40-4512-814f-862565cb4752",
                             "name": "Not authorized to make this request",
                             "originalRequest": {
@@ -6768,9 +6288,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "text"
-                            },
                             "id": "43011177-f89a-44b1-94dd-88c2ef714e7d",
                             "name": "The workspace was not found",
                             "originalRequest": {
@@ -6845,9 +6362,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "b0bf7570-19f0-4ce4-ad84-c500d55b3608",
                             "name": "Internal Server Error",
                             "originalRequest": {
@@ -6943,7 +6457,7 @@
                     "request": {
                         "name": "Adds a user to the workspace by email address",
                         "description": {
-                            "content": "This operation manually adds an internal or external user to a specific workspace by email address. Users within the account are considered \"Internal\" and may be assigned any role. Users outside the account are considered \"External\" and may only be assigned the Participate role. This operation is not typically needed for adding external participants to a Workspace as they will be automatically added as tasks are assigned.\n\nAvailable role IDs can be retrieved via the Assignable Roles operation on a workspace. If the `role_id` is not passed, the user is added with the Participate role.",
+                            "content": "This operation manually adds an internal or external user to a specific workspace by email address. Users within the account are considered \"Internal\" and may be assigned any role. Users outside the account are considered \"External\" and may only be assigned the Participate role. This operation is not typically needed for adding external participants to a Workspace as they will be automatically added as tasks are assigned.\n\nAvailable role IDs can be retrieved via the Assignable Roles operation on a workspace. If the `role_id` is not passed, the user is added with the Participate role.\n\n[Required authentication scopes](/docs/workspaces-api/auth/): `dtr.rooms.write`",
                             "type": "text/plain"
                         },
                         "url": {
@@ -6980,12 +6494,16 @@
                         },
                         "header": [
                             {
-                                "description": {},
+                                "description": {
+                                    "type": "text/plain"
+                                },
                                 "key": "Content-Type",
                                 "value": "application/json"
                             },
                             {
-                                "description": {},
+                                "description": {
+                                    "type": "text/plain"
+                                },
                                 "key": "Accept",
                                 "value": "application/json"
                             }
@@ -7004,9 +6522,6 @@
                     },
                     "response": [
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "fdf22d46-1565-4c7a-8e2a-f7d91ea34b77",
                             "name": "The user was successfully added to the workspace",
                             "originalRequest": {
@@ -7067,9 +6582,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "7b45a809-ded9-4de0-a400-00b928d79db3",
                             "name": "Bad request. See ErrorCode and Message for details",
                             "originalRequest": {
@@ -7130,9 +6642,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "09f5af05-24b1-43b3-a5ec-772a621fce67",
                             "name": "Not authorized to make this request",
                             "originalRequest": {
@@ -7193,9 +6702,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "57894242-a6ad-498c-9e1a-070d13b2522b",
                             "name": "Internal Server Error",
                             "originalRequest": {
@@ -7267,7 +6773,7 @@
                     "request": {
                         "name": "Updates the specified user's role",
                         "description": {
-                            "content": "This operation updates the specified user's role in the workspace. Users within the account are considered \"Internal\" and may be assigned any role. Users outside the account are considered \"External\" and may only be assigned \"External\" roles.",
+                            "content": "**Note:** This endpoint is in beta.\n\nThis operation updates the specified user's role in the workspace. Users within the account are considered \"Internal\" and may be assigned any role. Users outside the account are considered \"External\" and may only be assigned \"External\" roles.\n\n[Required authentication scopes](/docs/workspaces-api/auth/): `dtr.rooms.write`",
                             "type": "text/plain"
                         },
                         "url": {
@@ -7313,12 +6819,16 @@
                         },
                         "header": [
                             {
-                                "description": {},
+                                "description": {
+                                    "type": "text/plain"
+                                },
                                 "key": "Content-Type",
                                 "value": "application/json"
                             },
                             {
-                                "description": {},
+                                "description": {
+                                    "type": "text/plain"
+                                },
                                 "key": "Accept",
                                 "value": "application/json"
                             }
@@ -7337,9 +6847,6 @@
                     },
                     "response": [
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "f3367f7c-2cf5-4f99-adc5-3a9c5377796c",
                             "name": "The workspace user was successfully updated",
                             "originalRequest": {
@@ -7401,9 +6908,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "949f66ac-c9b9-41b6-b928-c95ff45197ad",
                             "name": "Bad request. See ErrorCode and Message for details",
                             "originalRequest": {
@@ -7465,9 +6969,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "26af1437-6c62-4a8e-8296-690f633df77e",
                             "name": "Not authorized to make this request",
                             "originalRequest": {
@@ -7529,9 +7030,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "0cf15f30-05bc-4bf3-9c45-204927850f12",
                             "name": "Internal Server Error",
                             "originalRequest": {
@@ -7604,7 +7102,7 @@
                     "request": {
                         "name": "Revokes the specified user's access to the workspace",
                         "description": {
-                            "content": "This operation revokes the specified user's access to the workspace. The optional `revocation_date` may be set to schedule revocation in the future. If not specified, the revocation will be immediate.",
+                            "content": "**Note:** This endpoint is in beta.\n\nThis operation revokes the specified user's access to the workspace. The optional `revocation_date` may be set to schedule revocation in the future. If not specified, the revocation will be immediate.\n\n[Required authentication scopes](/docs/workspaces-api/auth/): `dtr.rooms.write`",
                             "type": "text/plain"
                         },
                         "url": {
@@ -7652,12 +7150,16 @@
                         },
                         "header": [
                             {
-                                "description": {},
+                                "description": {
+                                    "type": "text/plain"
+                                },
                                 "key": "Content-Type",
                                 "value": "application/json"
                             },
                             {
-                                "description": {},
+                                "description": {
+                                    "type": "text/plain"
+                                },
                                 "key": "Accept",
                                 "value": "application/json"
                             }
@@ -7676,9 +7178,6 @@
                     },
                     "response": [
                         {
-                            "_": {
-                                "postman_previewlanguage": "text"
-                            },
                             "id": "40b26513-8083-4c9b-a511-504e27b23156",
                             "name": "The workspace user's access was successfully revoked",
                             "originalRequest": {
@@ -7732,9 +7231,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "d008d839-75e1-40b2-85ac-296eec0826d7",
                             "name": "Bad request. See ErrorCode and Message for details",
                             "originalRequest": {
@@ -7798,9 +7294,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "65db082c-80e7-45a9-973f-bd1598578c5b",
                             "name": "Not authorized to make this request",
                             "originalRequest": {
@@ -7864,9 +7357,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "83028fba-526f-4842-a204-2c8105bd83ea",
                             "name": "Internal Server Error",
                             "originalRequest": {
@@ -7941,7 +7431,7 @@
                     "request": {
                         "name": "Restores the specified user's access to the workspace",
                         "description": {
-                            "content": "This operation restores the specified user's access to the workspace. The user must have been previously revoked from the workspace. The access is immediately restored.",
+                            "content": "**Note:** This endpoint is in beta.\n\nThis operation restores the specified user's access to the workspace. The user must have been previously revoked from the workspace. The access is immediately restored.\n\n[Required authentication scopes](/docs/workspaces-api/auth/): `dtr.rooms.write`",
                             "type": "text/plain"
                         },
                         "url": {
@@ -7989,7 +7479,9 @@
                         },
                         "header": [
                             {
-                                "description": {},
+                                "description": {
+                                    "type": "text/plain"
+                                },
                                 "key": "Accept",
                                 "value": "application/json"
                             }
@@ -7999,9 +7491,6 @@
                     },
                     "response": [
                         {
-                            "_": {
-                                "postman_previewlanguage": "text"
-                            },
                             "id": "74676a02-9811-464b-b6cd-0213e421d253",
                             "name": "The workspace user's access was successfully restored",
                             "originalRequest": {
@@ -8042,9 +7531,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "db12cdc2-fdff-4133-a9f5-0175d5cc0aab",
                             "name": "Bad request. See ErrorCode and Message for details",
                             "originalRequest": {
@@ -8095,9 +7581,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "96b32af0-2fe3-4d7b-9044-9e4de3c144e7",
                             "name": "Not authorized to make this request",
                             "originalRequest": {
@@ -8148,9 +7631,6 @@
                             "cookie": []
                         },
                         {
-                            "_": {
-                                "postman_previewlanguage": "json"
-                            },
                             "id": "b1000733-7346-4a26-be8b-7d32d7c5645f",
                             "name": "Internal Server Error",
                             "originalRequest": {
@@ -8198,6 +7678,965 @@
                                 }
                             ],
                             "body": "{\n  \"message\": \"<string>\",\n  \"error_code\": \"<string>\"\n}",
+                            "cookie": []
+                        }
+                    ],
+                    "event": [],
+                    "protocolProfileBehavior": {
+                        "disableBodyPruning": true
+                    }
+                }
+            ],
+            "event": []
+        },
+        {
+            "id": "6a2216e4-011c-4f37-99d5-024d1f46bcac",
+            "name": "WorkspaceBrands",
+            "description": {
+                "content": "The details of a single workspace brand",
+                "type": "text/plain"
+            },
+            "item": [
+                {
+                    "id": "b8d9d4c2-025e-4d31-828e-6a08fcdf264c",
+                    "name": "Returns details about the brand set for a workspace",
+                    "request": {
+                        "name": "Returns details about the brand set for a workspace",
+                        "description": {
+                            "content": "**Note:** This endpoint is in beta.\n\nThis operation retrieves details about a specific workspace. It returns the brand details such as its unique identifier (ID), name, and metadata such as brand colors and logos.",
+                            "type": "text/plain"
+                        },
+                        "url": {
+                            "path": [
+                                "v1",
+                                "accounts",
+                                "{{accountId}}",
+                                "workspaces",
+                                "{{workspaceId}}",
+                                "brand"
+                            ],
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "query": [],
+                            "variable": [
+                                {
+                                    "key": "accountId",
+                                    "description": {
+                                        "content": "(Required) The ID of the account",
+                                        "type": "text/plain"
+                                    },
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "workspaceId",
+                                    "description": {
+                                        "content": "(Required) The ID of the workspace",
+                                        "type": "text/plain"
+                                    },
+                                    "disabled": false
+                                }
+                            ]
+                        },
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "method": "GET",
+                        "body": {}
+                    },
+                    "response": [
+                        {
+                            "id": "5ce091f5-47e1-4f9d-b5c7-cc4e17c27535",
+                            "name": "Workspace successfully retrieved",
+                            "originalRequest": {
+                                "url": {
+                                    "path": [
+                                        "v1",
+                                        "accounts",
+                                        "{{accountId}}",
+                                        "workspaces",
+                                        "{{workspaceId}}",
+                                        "brand"
+                                    ],
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "query": [],
+                                    "variable": []
+                                },
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "description": {
+                                            "content": "Added as a part of security scheme: oauth2",
+                                            "type": "text/plain"
+                                        },
+                                        "key": "Authorization",
+                                        "value": "<token>"
+                                    }
+                                ],
+                                "method": "GET",
+                                "body": {}
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "body": "{\n  \"brand_languages\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"colors\": [\n    {\n      \"name\": \"<string>\",\n      \"value\": \"<string>\"\n    },\n    {\n      \"name\": \"<string>\",\n      \"value\": \"<string>\"\n    }\n  ],\n  \"brand_id\": \"<string>\",\n  \"brand_name\": \"<string>\",\n  \"brand_company\": \"<string>\",\n  \"logos\": {\n    \"primary\": \"<string>\",\n    \"secondary\": \"<string>\",\n    \"email\": \"<string>\"\n  },\n  \"default_brand_language\": \"<string>\",\n  \"is_sending_default\": \"<boolean>\",\n  \"is_signing_default\": \"<boolean>\",\n  \"primary_logo_id\": \"<string>\",\n  \"secondary_logo_id\": \"<string>\",\n  \"email_logo_id\": \"<string>\"\n}",
+                            "cookie": []
+                        },
+                        {
+                            "id": "0126b6ed-ed9e-407f-b1ea-418aaccf28c4",
+                            "name": "Bad request. See ErrorCode and Message for details",
+                            "originalRequest": {
+                                "url": {
+                                    "path": [
+                                        "v1",
+                                        "accounts",
+                                        "{{accountId}}",
+                                        "workspaces",
+                                        "{{workspaceId}}",
+                                        "brand"
+                                    ],
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "query": [],
+                                    "variable": []
+                                },
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "description": {
+                                            "content": "Added as a part of security scheme: oauth2",
+                                            "type": "text/plain"
+                                        },
+                                        "key": "Authorization",
+                                        "value": "<token>"
+                                    }
+                                ],
+                                "method": "GET",
+                                "body": {}
+                            },
+                            "status": "Bad Request",
+                            "code": 400,
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "body": "{\n  \"message\": \"<string>\",\n  \"errorCode\": \"<string>\"\n}",
+                            "cookie": []
+                        },
+                        {
+                            "id": "dcfc1a81-aafa-4586-bcd2-78c43c385ace",
+                            "name": "Not authorized to make this request",
+                            "originalRequest": {
+                                "url": {
+                                    "path": [
+                                        "v1",
+                                        "accounts",
+                                        "{{accountId}}",
+                                        "workspaces",
+                                        "{{workspaceId}}",
+                                        "brand"
+                                    ],
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "query": [],
+                                    "variable": []
+                                },
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "description": {
+                                            "content": "Added as a part of security scheme: oauth2",
+                                            "type": "text/plain"
+                                        },
+                                        "key": "Authorization",
+                                        "value": "<token>"
+                                    }
+                                ],
+                                "method": "GET",
+                                "body": {}
+                            },
+                            "status": "Unauthorized",
+                            "code": 401,
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "body": "{\n  \"message\": \"<string>\",\n  \"errorCode\": \"<string>\"\n}",
+                            "cookie": []
+                        },
+                        {
+                            "id": "e989de38-bef8-44c4-80f1-c3fe82232995",
+                            "name": "Internal Server Error",
+                            "originalRequest": {
+                                "url": {
+                                    "path": [
+                                        "v1",
+                                        "accounts",
+                                        "{{accountId}}",
+                                        "workspaces",
+                                        "{{workspaceId}}",
+                                        "brand"
+                                    ],
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "query": [],
+                                    "variable": []
+                                },
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "description": {
+                                            "content": "Added as a part of security scheme: oauth2",
+                                            "type": "text/plain"
+                                        },
+                                        "key": "Authorization",
+                                        "value": "<token>"
+                                    }
+                                ],
+                                "method": "GET",
+                                "body": {}
+                            },
+                            "status": "Internal Server Error",
+                            "code": 500,
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "body": "{\n  \"message\": \"<string>\",\n  \"errorCode\": \"<string>\"\n}",
+                            "cookie": []
+                        }
+                    ],
+                    "event": [],
+                    "protocolProfileBehavior": {
+                        "disableBodyPruning": true
+                    }
+                },
+                {
+                    "id": "10898bbe-0a44-4495-970e-3411b15a7601",
+                    "name": "Updates brand for an existing workspace",
+                    "request": {
+                        "name": "Updates brand for an existing workspace",
+                        "description": {
+                            "content": "**Note:** This endpoint is in beta.\n\nThis operation updates brand for a specific workspace. It returns the brand details such as its unique identifier (ID), name, and metadata such as brand colors and logos.",
+                            "type": "text/plain"
+                        },
+                        "url": {
+                            "path": [
+                                "v1",
+                                "accounts",
+                                "{{accountId}}",
+                                "workspaces",
+                                "{{workspaceId}}",
+                                "brand"
+                            ],
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "query": [],
+                            "variable": [
+                                {
+                                    "key": "accountId",
+                                    "description": {
+                                        "content": "(Required) The ID of the account",
+                                        "type": "text/plain"
+                                    },
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "workspaceId",
+                                    "description": {
+                                        "content": "(Required) The ID of the workspace",
+                                        "type": "text/plain"
+                                    },
+                                    "disabled": false
+                                }
+                            ]
+                        },
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "method": "PUT",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"brand_id\": \"<uuid>\"\n}",
+                            "options": {
+                                "raw": {
+                                    "headerFamily": "json",
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    },
+                    "response": [
+                        {
+                            "id": "4ebd7899-06e9-4ed2-b245-1fef782782d5",
+                            "name": "Workspace brand successfully updated",
+                            "originalRequest": {
+                                "url": {
+                                    "path": [
+                                        "v1",
+                                        "accounts",
+                                        "{{accountId}}",
+                                        "workspaces",
+                                        "{{workspaceId}}",
+                                        "brand"
+                                    ],
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "query": [],
+                                    "variable": []
+                                },
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "description": {
+                                            "content": "Added as a part of security scheme: oauth2",
+                                            "type": "text/plain"
+                                        },
+                                        "key": "Authorization",
+                                        "value": "<token>"
+                                    }
+                                ],
+                                "method": "PUT",
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n  \"brand_id\": \"<uuid>\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "headerFamily": "json",
+                                            "language": "json"
+                                        }
+                                    }
+                                }
+                            },
+                            "status": "OK",
+                            "code": 200,
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "body": "{\n  \"brand_languages\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"colors\": [\n    {\n      \"name\": \"<string>\",\n      \"value\": \"<string>\"\n    },\n    {\n      \"name\": \"<string>\",\n      \"value\": \"<string>\"\n    }\n  ],\n  \"brand_id\": \"<string>\",\n  \"brand_name\": \"<string>\",\n  \"brand_company\": \"<string>\",\n  \"logos\": {\n    \"primary\": \"<string>\",\n    \"secondary\": \"<string>\",\n    \"email\": \"<string>\"\n  },\n  \"default_brand_language\": \"<string>\",\n  \"is_sending_default\": \"<boolean>\",\n  \"is_signing_default\": \"<boolean>\",\n  \"primary_logo_id\": \"<string>\",\n  \"secondary_logo_id\": \"<string>\",\n  \"email_logo_id\": \"<string>\"\n}",
+                            "cookie": []
+                        },
+                        {
+                            "id": "3b1378f9-8a2f-4c53-a143-ba735e0ec1f2",
+                            "name": "Bad request. See ErrorCode and Message for details",
+                            "originalRequest": {
+                                "url": {
+                                    "path": [
+                                        "v1",
+                                        "accounts",
+                                        "{{accountId}}",
+                                        "workspaces",
+                                        "{{workspaceId}}",
+                                        "brand"
+                                    ],
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "query": [],
+                                    "variable": []
+                                },
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "description": {
+                                            "content": "Added as a part of security scheme: oauth2",
+                                            "type": "text/plain"
+                                        },
+                                        "key": "Authorization",
+                                        "value": "<token>"
+                                    }
+                                ],
+                                "method": "PUT",
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n  \"brand_id\": \"<uuid>\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "headerFamily": "json",
+                                            "language": "json"
+                                        }
+                                    }
+                                }
+                            },
+                            "status": "Bad Request",
+                            "code": 400,
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "body": "{\n  \"message\": \"<string>\",\n  \"errorCode\": \"<string>\"\n}",
+                            "cookie": []
+                        },
+                        {
+                            "id": "268ecf5c-3a8d-4c75-bc75-487bcdf992ac",
+                            "name": "Not authorized to make this request",
+                            "originalRequest": {
+                                "url": {
+                                    "path": [
+                                        "v1",
+                                        "accounts",
+                                        "{{accountId}}",
+                                        "workspaces",
+                                        "{{workspaceId}}",
+                                        "brand"
+                                    ],
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "query": [],
+                                    "variable": []
+                                },
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "description": {
+                                            "content": "Added as a part of security scheme: oauth2",
+                                            "type": "text/plain"
+                                        },
+                                        "key": "Authorization",
+                                        "value": "<token>"
+                                    }
+                                ],
+                                "method": "PUT",
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n  \"brand_id\": \"<uuid>\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "headerFamily": "json",
+                                            "language": "json"
+                                        }
+                                    }
+                                }
+                            },
+                            "status": "Unauthorized",
+                            "code": 401,
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "body": "{\n  \"message\": \"<string>\",\n  \"errorCode\": \"<string>\"\n}",
+                            "cookie": []
+                        },
+                        {
+                            "id": "7e36393c-ae43-4aae-bfd9-2915fd888da6",
+                            "name": "Internal Server Error",
+                            "originalRequest": {
+                                "url": {
+                                    "path": [
+                                        "v1",
+                                        "accounts",
+                                        "{{accountId}}",
+                                        "workspaces",
+                                        "{{workspaceId}}",
+                                        "brand"
+                                    ],
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "query": [],
+                                    "variable": []
+                                },
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "description": {
+                                            "content": "Added as a part of security scheme: oauth2",
+                                            "type": "text/plain"
+                                        },
+                                        "key": "Authorization",
+                                        "value": "<token>"
+                                    }
+                                ],
+                                "method": "PUT",
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n  \"brand_id\": \"<uuid>\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "headerFamily": "json",
+                                            "language": "json"
+                                        }
+                                    }
+                                }
+                            },
+                            "status": "Internal Server Error",
+                            "code": 500,
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "body": "{\n  \"message\": \"<string>\",\n  \"errorCode\": \"<string>\"\n}",
+                            "cookie": []
+                        }
+                    ],
+                    "event": [],
+                    "protocolProfileBehavior": {
+                        "disableBodyPruning": true
+                    }
+                }
+            ],
+            "event": []
+        },
+        {
+            "id": "98c9cfdb-e60f-47a2-bf95-47a55ef7f4ad",
+            "name": "WorkspaceEnvelopes",
+            "description": {
+                "content": "",
+                "type": "text/plain"
+            },
+            "item": [
+                {
+                    "id": "e6e292f3-1608-4fa1-8b73-5046983b34ff",
+                    "name": "Import envelopes with specified envelopeIds into a Workspace",
+                    "request": {
+                        "name": "Import envelopes with specified envelopeIds into a Workspace",
+                        "description": {
+                            "content": "This operation imports an existing envelope into a workspace.",
+                            "type": "text/plain"
+                        },
+                        "url": {
+                            "path": [
+                                "v1",
+                                "accounts",
+                                "{{accountId}}",
+                                "workspaces",
+                                "{{workspaceId}}",
+                                "envelopes",
+                                "actions",
+                                "import"
+                            ],
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "query": [],
+                            "variable": [
+                                {
+                                    "key": "accountId",
+                                    "description": {
+                                        "content": "(Required) The ID of the account",
+                                        "type": "text/plain"
+                                    },
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "workspaceId",
+                                    "description": {
+                                        "content": "(Required) The ID of the workspace",
+                                        "type": "text/plain"
+                                    },
+                                    "disabled": false
+                                }
+                            ]
+                        },
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "method": "POST",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"envelope_ids\": [\n    \"<string>\",\n    \"<string>\"\n  ]\n}",
+                            "options": {
+                                "raw": {
+                                    "headerFamily": "json",
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    },
+                    "response": [
+                        {
+                            "id": "9ced9ffc-a2a5-449f-8999-90ceaaea8639",
+                            "name": "Envelopes imported successfully",
+                            "originalRequest": {
+                                "url": {
+                                    "path": [
+                                        "v1",
+                                        "accounts",
+                                        "{{accountId}}",
+                                        "workspaces",
+                                        "{{workspaceId}}",
+                                        "envelopes",
+                                        "actions",
+                                        "import"
+                                    ],
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "query": [],
+                                    "variable": []
+                                },
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "description": {
+                                            "content": "Added as a part of security scheme: oauth2",
+                                            "type": "text/plain"
+                                        },
+                                        "key": "Authorization",
+                                        "value": "<token>"
+                                    }
+                                ],
+                                "method": "POST",
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n  \"envelope_ids\": [\n    \"<string>\",\n    \"<string>\"\n  ]\n}",
+                                    "options": {
+                                        "raw": {
+                                            "headerFamily": "json",
+                                            "language": "json"
+                                        }
+                                    }
+                                }
+                            },
+                            "status": "Created",
+                            "code": 201,
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "body": "{\n  \"imported_envelope_ids\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"errors\": [\n    {\n      \"envelope_id\": \"<string>\",\n      \"error_code\": \"<string>\",\n      \"error_message\": \"<string>\",\n      \"status_code\": \"<integer>\"\n    },\n    {\n      \"envelope_id\": \"<string>\",\n      \"error_code\": \"<string>\",\n      \"error_message\": \"<string>\",\n      \"status_code\": \"<integer>\"\n    }\n  ],\n  \"has_errors\": \"<boolean>\"\n}",
+                            "cookie": []
+                        },
+                        {
+                            "id": "d3ef74ca-b608-4fe6-9209-3cea14b54f66",
+                            "name": "Partial success - some envelopes imported with errors",
+                            "originalRequest": {
+                                "url": {
+                                    "path": [
+                                        "v1",
+                                        "accounts",
+                                        "{{accountId}}",
+                                        "workspaces",
+                                        "{{workspaceId}}",
+                                        "envelopes",
+                                        "actions",
+                                        "import"
+                                    ],
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "query": [],
+                                    "variable": []
+                                },
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "description": {
+                                            "content": "Added as a part of security scheme: oauth2",
+                                            "type": "text/plain"
+                                        },
+                                        "key": "Authorization",
+                                        "value": "<token>"
+                                    }
+                                ],
+                                "method": "POST",
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n  \"envelope_ids\": [\n    \"<string>\",\n    \"<string>\"\n  ]\n}",
+                                    "options": {
+                                        "raw": {
+                                            "headerFamily": "json",
+                                            "language": "json"
+                                        }
+                                    }
+                                }
+                            },
+                            "status": "Multi-Status (WebDAV) (RFC 4918)",
+                            "code": 207,
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "body": "{\n  \"imported_envelope_ids\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"errors\": [\n    {\n      \"envelope_id\": \"<string>\",\n      \"error_code\": \"<string>\",\n      \"error_message\": \"<string>\",\n      \"status_code\": \"<integer>\"\n    },\n    {\n      \"envelope_id\": \"<string>\",\n      \"error_code\": \"<string>\",\n      \"error_message\": \"<string>\",\n      \"status_code\": \"<integer>\"\n    }\n  ],\n  \"has_errors\": \"<boolean>\"\n}",
+                            "cookie": []
+                        },
+                        {
+                            "id": "ba20af0a-6f49-4679-b83a-69572c4b7744",
+                            "name": "Bad request. See ErrorCode and Message for details",
+                            "originalRequest": {
+                                "url": {
+                                    "path": [
+                                        "v1",
+                                        "accounts",
+                                        "{{accountId}}",
+                                        "workspaces",
+                                        "{{workspaceId}}",
+                                        "envelopes",
+                                        "actions",
+                                        "import"
+                                    ],
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "query": [],
+                                    "variable": []
+                                },
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "description": {
+                                            "content": "Added as a part of security scheme: oauth2",
+                                            "type": "text/plain"
+                                        },
+                                        "key": "Authorization",
+                                        "value": "<token>"
+                                    }
+                                ],
+                                "method": "POST",
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n  \"envelope_ids\": [\n    \"<string>\",\n    \"<string>\"\n  ]\n}",
+                                    "options": {
+                                        "raw": {
+                                            "headerFamily": "json",
+                                            "language": "json"
+                                        }
+                                    }
+                                }
+                            },
+                            "status": "Bad Request",
+                            "code": 400,
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "body": "{\n  \"message\": \"<string>\",\n  \"errorCode\": \"<string>\"\n}",
+                            "cookie": []
+                        },
+                        {
+                            "id": "3d18bb93-872a-490c-85a9-bab776421e4a",
+                            "name": "Not authorized to make this request",
+                            "originalRequest": {
+                                "url": {
+                                    "path": [
+                                        "v1",
+                                        "accounts",
+                                        "{{accountId}}",
+                                        "workspaces",
+                                        "{{workspaceId}}",
+                                        "envelopes",
+                                        "actions",
+                                        "import"
+                                    ],
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "query": [],
+                                    "variable": []
+                                },
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "description": {
+                                            "content": "Added as a part of security scheme: oauth2",
+                                            "type": "text/plain"
+                                        },
+                                        "key": "Authorization",
+                                        "value": "<token>"
+                                    }
+                                ],
+                                "method": "POST",
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n  \"envelope_ids\": [\n    \"<string>\",\n    \"<string>\"\n  ]\n}",
+                                    "options": {
+                                        "raw": {
+                                            "headerFamily": "json",
+                                            "language": "json"
+                                        }
+                                    }
+                                }
+                            },
+                            "status": "Unauthorized",
+                            "code": 401,
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "body": "{\n  \"message\": \"<string>\",\n  \"errorCode\": \"<string>\"\n}",
+                            "cookie": []
+                        },
+                        {
+                            "id": "3fbaf259-9294-43e6-9716-bbccaf0ac0c5",
+                            "name": "Internal Server Error",
+                            "originalRequest": {
+                                "url": {
+                                    "path": [
+                                        "v1",
+                                        "accounts",
+                                        "{{accountId}}",
+                                        "workspaces",
+                                        "{{workspaceId}}",
+                                        "envelopes",
+                                        "actions",
+                                        "import"
+                                    ],
+                                    "host": [
+                                        "{{baseUrl}}"
+                                    ],
+                                    "query": [],
+                                    "variable": []
+                                },
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "description": {
+                                            "content": "Added as a part of security scheme: oauth2",
+                                            "type": "text/plain"
+                                        },
+                                        "key": "Authorization",
+                                        "value": "<token>"
+                                    }
+                                ],
+                                "method": "POST",
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n  \"envelope_ids\": [\n    \"<string>\",\n    \"<string>\"\n  ]\n}",
+                                    "options": {
+                                        "raw": {
+                                            "headerFamily": "json",
+                                            "language": "json"
+                                        }
+                                    }
+                                }
+                            },
+                            "status": "Internal Server Error",
+                            "code": 500,
+                            "header": [
+                                {
+                                    "key": "Content-Type",
+                                    "value": "application/json"
+                                }
+                            ],
+                            "body": "{\n  \"message\": \"<string>\",\n  \"errorCode\": \"<string>\"\n}",
                             "cookie": []
                         }
                     ],
@@ -8274,7 +8713,7 @@
         },
         {
             "type": "any",
-            "value": "dtr.rooms.read dtr.rooms.write dtr.documents.write",
+            "value": "dtr.rooms.read dtr.rooms.write dtr.documents.write signature",
             "key": "scope"
         },
         {
